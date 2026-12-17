@@ -20,8 +20,8 @@
         <form method="post" action="{% url 'login' %}">{% csrf_token %}<input type="hidden" name="demo_role" value="ADMIN"><button class="btn btn-dark">Admin Demo</button></form>
       </div>
     </div>
-    <div class="col-lg-5 p-0 text-center d-flex align-items-center justify-content-center" style="background: #0b1536; min-height: 360px;">
-      <img src="{% static 'images/hero_bg.png' %}" alt="Astrology and Finance Visual" class="img-fluid w-100 h-100" style="object-fit: cover; max-height: 420px;">
+    <div class="col-lg-5 p-3 text-center d-flex align-items-center justify-content-center" style="background: #0b1536;">
+      <img src="{% static 'images/hero_bg.png' %}" alt="Astrology and Finance Visual" class="img-fluid rounded-3" style="max-height: 360px; width: 100%; object-fit: contain;">
     </div>
   </div>
 </div>
