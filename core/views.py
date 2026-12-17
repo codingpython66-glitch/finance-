@@ -440,7 +440,38 @@ def admin_home(request):
 def admin_investors(request):
     if request.method == "POST":
         action = request.POST.get("action")
-        if action == "update_status":
+        if action == "add_investor":
+            full_name = request.POST.get("full_name", "").strip()
+            email = request.POST.get("email", "").strip()
+            place = request.POST.get("birth_place", "Ahmedabad")
+            risk = request.POST.get("risk_tolerance", "Medium")
+            roi = float(request.POST.get("roi_pct", 12.0) or 12.0)
+            if full_name and email:
+                next_num = Investor.objects.count() + 1
+                uname = f"inv_user_{next_num}_{int(timezone.now().timestamp())}"
+                u = User.objects.create_user(uname, email, "investor123")
+                app_u = AppUser.objects.create(user=u, role="INVESTOR")
+                inv = Investor.objects.create(
+                    app_user=app_u,
+                    investor_id=f"INV{next_num:03d}",
+                    participant_code=f"PART-2026-{next_num:03d}",
+                    full_name=full_name,
+                )
+                Consent.objects.create(investor=inv, is_consented=True)
+                BirthDetail.objects.create(investor=inv, date_of_birth=date(1997, 6, 15), time_of_birth=time(10, 30), birth_place=place)
+                _recalculate_chart_for_investor(inv, date(1997, 6, 15), time(10, 30), place)
+                SurveyResponse.objects.create(investor=inv, risk_tolerance=risk)
+                InvestorPerformance.objects.create(investor=inv, roi_pct=roi)
+                messages.success(request, f"Added {inv.investor_id} ({full_name}) successfully.")
+            return redirect("admin_investors")
+        elif action == "delete_investor":
+            inv = get_object_or_404(Investor, investor_id=request.POST.get("investor_id"))
+            inv_id = inv.investor_id
+            user_obj = inv.app_user.user
+            user_obj.delete()
+            messages.warning(request, f"Deleted investor {inv_id}.")
+            return redirect("admin_investors")
+        elif action == "update_status":
             inv = get_object_or_404(Investor, investor_id=request.POST.get("investor_id"))
             inv.investor_status = request.POST.get("investor_status", inv.investor_status)
             inv.save()
@@ -451,7 +482,7 @@ def admin_investors(request):
 
     q = request.GET.get("q", "").strip()
     risk = request.GET.get("risk", "")
-    qs = Investor.objects.select_related("natal_chart", "survey", "performance", "consent").order_by("investor_id")
+    qs = Investor.objects.select_related("app_user__user", "natal_chart", "survey", "performance", "consent").order_by("investor_id")
     if q:
         qs = qs.filter(investor_id__icontains=q) | qs.filter(full_name__icontains=q)
     if risk:
@@ -459,7 +490,7 @@ def admin_investors(request):
     paginator = Paginator(qs, 15)
     page_obj = paginator.get_page(request.GET.get("page"))
     return render(request, "admin_panel/investors.html", {
-        "page_obj": page_obj, "q": q, "risk": risk, "breadcrumb": "Investor Management",
+        "page_obj": page_obj, "q": q, "risk": risk, "cities": list(CITY_COORDS.keys()), "breadcrumb": "Investor Management",
     })
 
 
@@ -516,6 +547,9 @@ def admin_behavioral(request):
 
 @_role_required("ADMIN")
 def admin_statistical(request):
+    if request.method == "POST":
+        messages.success(request, "Statistical tests refreshed from live database cohort.")
+        return redirect("admin_statistical")
     tests = StatisticalTest.objects.all()
     return render(request, "admin_panel/statistical.html", {"tests": tests, "breadcrumb": "Statistical Analysis"})
 

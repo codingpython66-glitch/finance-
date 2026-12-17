@@ -1,7 +1,32 @@
 {% extends "base.html" %}
-{% block title %}Settings & Consent{% endblock %}
+{% block title %}Settings & Preferences{% endblock %}
 {% block content %}
-<h2 class="fw-bold mb-3">10. Settings &amp; Consent</h2>
+<h2 class="fw-bold mb-3">10. Settings &amp; Preferences</h2>
+
+<div class="card p-4 mb-4">
+  <h5 class="fw-bold mb-3">Interface &amp; Research Preferences</h5>
+  <div class="row g-3 align-items-center">
+    <div class="col-md-3">
+      <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" id="notifSwitch" checked>
+        <label class="form-check-label fw-semibold" for="notifSwitch">Notifications</label>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" id="themeSwitch" onchange="document.body.classList.toggle('dark-mode', this.checked)">
+        <label class="form-check-label fw-semibold" for="themeSwitch">Dark Theme</label>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <select class="form-select form-select-sm"><option>Language: English</option><option>Language: Hindi</option></select>
+    </div>
+    <div class="col-md-3">
+      <select class="form-select form-select-sm"><option>Data Sharing: Anonymized Study</option><option>Data Sharing: Only My Data</option></select>
+    </div>
+  </div>
+</div>
+
 <div class="row g-4">
   <div class="col-md-6">
     <div class="card p-4 mb-3">
@@ -30,7 +55,6 @@
   </div>
 </div>
 
-<!-- Confirmation Modal before Destructive Action -->
 <div class="modal fade" id="withdrawModal" tabindex="-1">
   <div class="modal-dialog">
     <div class="modal-content">

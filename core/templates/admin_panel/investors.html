@@ -1,7 +1,11 @@
 {% extends "base.html" %}
 {% block title %}Investor Management{% endblock %}
 {% block content %}
-<h2 class="fw-bold mb-3">2. Investor Management</h2>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h2 class="fw-bold mb-0">2. Investor Management</h2>
+  <button class="btn btn-primary btn-sm px-3" data-bs-toggle="modal" data-bs-target="#addInvModal"><i class="bi bi-person-plus me-1"></i>Add Investor</button>
+</div>
+
 <form method="get" class="row g-2 mb-3">
   <div class="col-md-5"><input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search Investor ID or Name..."></div>
   <div class="col-md-3"><select name="risk" class="form-select"><option value="">All Risk Levels</option><option {% if risk == 'Low' %}selected{% endif %}>Low</option><option {% if risk == 'Medium' %}selected{% endif %}>Medium</option><option {% if risk == 'High' %}selected{% endif %}>High</option></select></div>
@@ -11,18 +15,19 @@
 <div class="card p-3">
   <div class="table-responsive">
     <table class="table table-sm table-hover align-middle">
-      <thead><tr><th>ID</th><th>Name</th><th>Sun / Moon</th><th>Risk</th><th>ROI %</th><th>Status</th><th>Consent</th><th>Manage</th></tr></thead>
+      <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Sun / Moon</th><th>Risk</th><th>ROI %</th><th>Status</th><th>Consent</th><th>Actions</th></tr></thead>
       <tbody>
         {% for inv in page_obj %}
         <tr>
           <td><strong>{{ inv.investor_id }}</strong></td>
           <td>{{ inv.full_name }}</td>
+          <td class="small text-muted">{{ inv.app_user.user.email }}</td>
           <td>{{ inv.natal_chart.sun_sign }} / {{ inv.natal_chart.moon_sign }}</td>
           <td>{{ inv.survey.risk_tolerance }}</td>
           <td class="{% if inv.performance.roi_pct >= 0 %}text-success{% else %}text-danger{% endif %} fw-semibold">{{ inv.performance.roi_pct }}%</td>
           <td><span class="badge bg-info text-dark">{{ inv.investor_status }}</span></td>
           <td>{% if inv.consent.is_consented %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-danger">Withdrawn</span>{% endif %}</td>
-          <td>
+          <td class="d-flex gap-1">
             <form method="post" class="d-flex gap-1">
               {% csrf_token %}
               <input type="hidden" name="action" value="update_status">
@@ -31,16 +36,21 @@
               <select name="consent_status" class="form-select form-select-sm"><option {% if inv.consent.is_consented %}selected{% endif %}>Active</option><option {% if not inv.consent.is_consented %}selected{% endif %}>Withdrawn</option></select>
               <button class="btn btn-sm btn-outline-primary">Save</button>
             </form>
+            <form method="post" onsubmit="return confirm('Delete investor {{ inv.investor_id }}?');">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="delete_investor">
+              <input type="hidden" name="investor_id" value="{{ inv.investor_id }}">
+              <button class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+            </form>
           </td>
         </tr>
         {% empty %}
-        <tr><td colspan="8" class="text-center text-muted py-4">No matching investors found.</td></tr>
+        <tr><td colspan="9" class="text-center text-muted py-4">No matching investors found.</td></tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
 
-  <!-- Pagination -->
   <nav class="mt-2">
     <ul class="pagination pagination-sm mb-0 justify-content-end">
       {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ q }}&risk={{ risk }}">Previous</a></li>{% endif %}
@@ -48,5 +58,28 @@
       {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ q }}&risk={{ risk }}">Next</a></li>{% endif %}
     </ul>
   </nav>
+</div>
+
+<!-- Add Investor Modal -->
+<div class="modal fade" id="addInvModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title fw-bold">Add New Investor</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_investor">
+        <div class="modal-body">
+          <div class="mb-3"><label class="form-label small fw-semibold">Full Name</label><input type="text" name="full_name" class="form-control" required></div>
+          <div class="mb-3"><label class="form-label small fw-semibold">Email</label><input type="email" name="email" class="form-control" required></div>
+          <div class="row g-2">
+            <div class="col-6"><label class="form-label small fw-semibold">Birth Place</label><select name="birth_place" class="form-select">{% for c in cities %}<option>{{ c }}</option>{% endfor %}</select></div>
+            <div class="col-6"><label class="form-label small fw-semibold">Risk Tolerance</label><select name="risk_tolerance" class="form-select"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+          </div>
+          <div class="mt-3"><label class="form-label small fw-semibold">Annual ROI (%)</label><input type="number" step="0.1" name="roi_pct" value="12.5" class="form-control"></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary btn-sm">Create Investor</button></div>
+      </form>
+    </div>
+  </div>
 </div>
 {% endblock %}

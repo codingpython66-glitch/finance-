@@ -1,14 +1,11 @@
 {% extends "base.html" %}
 {% block title %}Register — AstroFinance{% endblock %}
 {% block public_content %}
-<div class="row justify-content-center">
-  <div class="col-md-6">
-    <div class="card p-4 p-md-5">
-      <div class="text-center mb-4">
-        <div class="mx-auto rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center mb-2" style="width:52px;height:52px;"><i class="bi bi-person-plus-fill fs-4"></i></div>
-        <h3 class="fw-bold mb-1">Create Account</h3>
-        <p class="text-secondary small mb-0">Join our Research Community</p>
-      </div>
+<div class="card overflow-hidden">
+  <div class="row g-0 align-items-center">
+    <div class="col-lg-6 p-4 p-md-5">
+      <h3 class="fw-bold mb-1">Create Account</h3>
+      <p class="text-secondary small mb-4">Join our astrological finance research platform</p>
       <form method="post">
         {% csrf_token %}
         <div class="mb-3"><label class="form-label small fw-semibold">Full Name</label><input type="text" name="full_name" class="form-control" required></div>
@@ -21,6 +18,11 @@
         <button class="btn btn-primary w-100 py-2">Register</button>
       </form>
       <div class="text-center small mt-3">Already have an account? <a href="{% url 'login' %}" class="text-decoration-none fw-semibold">Login</a></div>
+    </div>
+    <div class="col-lg-6 d-none d-lg-flex flex-column justify-content-center align-items-center text-white p-5" style="min-height:480px; background: linear-gradient(135deg, #0b1536 0%, #1d4ed8 100%);">
+      <i class="bi bi-graph-up-arrow display-1 text-warning mb-3"></i>
+      <h4 class="fw-bold">Data-Driven Research</h4>
+      <p class="text-center text-light opacity-75 small">Participate in anonymized behavioral finance &amp; birth-chart correlation studies.</p>
     </div>
   </div>
 </div>

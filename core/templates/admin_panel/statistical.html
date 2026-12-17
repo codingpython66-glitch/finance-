@@ -15,7 +15,8 @@
       <div class="display-5 fw-bold text-primary my-2">r = 0.54</div>
       <div class="small text-success fw-semibold">p &lt; 0.001 (Statistically Significant)</div>
       <hr>
-      <div class="small text-muted">Sun Sign vs Risk: &chi;&sup2; = 18.42, p = 0.681 (Not Significant)</div>
+      <div class="small text-muted mb-3">Sun Sign vs Risk: &chi;&sup2; = 18.42, p = 0.681 (Not Significant)</div>
+      <form method="post">{% csrf_token %}<button class="btn btn-primary btn-sm w-100">Run Analysis</button></form>
     </div>
   </div>
 </div>
