@@ -9,13 +9,13 @@
 </div>
 
 <div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="kpi-card bg-success-subtle border-success-subtle text-center"><div class="kpi-label text-success">ROI</div><div class="kpi-value text-success">{{ perf.roi_pct }}%</div></div></div>
+  <div class="col-md-4"><div class="kpi-card bg-primary-subtle border-primary-subtle text-center"><div class="kpi-label text-primary">Sharpe Ratio</div><div class="kpi-value">{{ perf.sharpe_ratio }}</div></div></div>
+  <div class="col-md-4"><div class="kpi-card bg-success-subtle border-success-subtle text-center"><div class="kpi-label text-success">Win Rate</div><div class="kpi-value">{{ perf.win_rate_pct }}%</div></div></div>
   <div class="col-md-3 col-6"><div class="kpi-card"><div class="kpi-label">Investment Amount</div><div class="kpi-value">₹{{ perf.investment_amount|floatformat:0 }}</div></div></div>
   <div class="col-md-3 col-6"><div class="kpi-card"><div class="kpi-label">Current Portfolio Value</div><div class="kpi-value">₹{{ perf.current_value|floatformat:0 }}</div></div></div>
   <div class="col-md-3 col-6"><div class="kpi-card"><div class="kpi-label">Profit / Loss</div><div class="kpi-value {% if perf.profit_loss >= 0 %}text-success{% else %}text-danger{% endif %}">₹{{ perf.profit_loss|floatformat:0 }}</div></div></div>
-  <div class="col-md-3 col-6"><div class="kpi-card"><div class="kpi-label">ROI</div><div class="kpi-value {% if perf.roi_pct >= 0 %}text-success{% else %}text-danger{% endif %}">{{ perf.roi_pct }}%</div></div></div>
-  <div class="col-md-4"><div class="kpi-card"><div class="kpi-label">Sharpe Ratio</div><div class="kpi-value">{{ perf.sharpe_ratio }}</div></div></div>
-  <div class="col-md-4"><div class="kpi-card"><div class="kpi-label">Win Rate</div><div class="kpi-value">{{ perf.win_rate_pct }}%</div></div></div>
-  <div class="col-md-4"><div class="kpi-card"><div class="kpi-label">Avg Holding Period</div><div class="kpi-value">{{ perf.avg_holding_days }} Days ({{ perf.performance_period }})</div></div></div>
+  <div class="col-md-3 col-6"><div class="kpi-card"><div class="kpi-label">Avg Holding</div><div class="kpi-value">{{ perf.avg_holding_days }} Days</div></div></div>
 </div>
 <div class="card p-4">
   <h5 class="fw-bold mb-3">12-Month Portfolio Return Curve (Demo Data)</h5>
