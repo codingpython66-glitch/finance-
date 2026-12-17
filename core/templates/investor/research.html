@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}My Research Results{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-3">8. My Research Results</h2>
+<ul class="nav nav-tabs mb-3" role="tablist">
+  <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabAstro">Astrology</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabFin">Finance</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabBeh">Behavior</button></li>
+</ul>
+
+<div class="tab-content mb-4">
+  <div class="tab-pane fade show active" id="tabAstro">
+    <div class="row g-4">
+      <div class="col-lg-7"><div class="card p-4 h-100"><h5 class="fw-bold mb-3">Moon Sign vs. Average ROI (%) (Demo)</h5><canvas id="moonChart" height="145"></canvas></div></div>
+      <div class="col-lg-5"><div class="card p-4 h-100"><h5 class="fw-bold mb-2">Key Finding</h5><p class="text-secondary small">Your Birth Chart: Sun <strong>{{ inv.natal_chart.sun_sign }}</strong>, Moon <strong>{{ inv.natal_chart.moon_sign }}</strong>, Ascendant <strong>{{ inv.natal_chart.ascendant }}</strong>.</p><p class="text-secondary small mb-0">Across the study cohort, Moon Sign differences in ROI are not statistically significant (p &gt; 0.05). Astrology is evaluated strictly for research, not as a financial guarantee.</p></div></div>
+    </div>
+  </div>
+  <div class="tab-pane fade" id="tabFin">
+    <div class="card p-4"><h5 class="fw-bold">Investment Performance Analysis</h5><p class="mb-0 text-secondary">ROI: <strong>{{ inv.performance.roi_pct }}%</strong> &middot; Sharpe Ratio: <strong>{{ inv.performance.sharpe_ratio }}</strong> &middot; Win Rate: <strong>{{ inv.performance.win_rate_pct }}%</strong> ({{ inv.performance.data_source_type }})</p></div>
+  </div>
+  <div class="tab-pane fade" id="tabBeh">
+    <div class="card p-4"><h5 class="fw-bold">Behavioral &amp; Risk Tolerance Analysis</h5><p class="mb-0 text-secondary">Risk Tolerance: <strong>{{ inv.survey.risk_tolerance }}</strong> &middot; Financial Literacy: <strong>{{ inv.survey.financial_literacy }}</strong> &middot; Loss Aversion: <strong>{{ inv.survey.loss_aversion }}</strong></p></div>
+  </div>
+</div>
+
+<div class="card p-4">
+  <h5 class="fw-bold mb-3">Study Correlation &amp; Hypothesis Results</h5>
+  <div class="table-responsive">
+    <table class="table table-sm table-striped">
+      <thead><tr><th>Hypothesis</th><th>Method</th><th>Statistic</th><th>p-value</th><th>Result</th></tr></thead>
+      <tbody>{% for t in tests %}<tr><td>{{ t.hypothesis_name }}</td><td>{{ t.method }}</td><td>{{ t.statistic }}</td><td>{{ t.p_value }}</td><td>{{ t.result_summary }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</div>
+<script>
+const md = {{ moon_json|safe }};
+new Chart(document.getElementById('moonChart'), {
+  type: 'bar',
+  data: { labels: md.labels, datasets: [{ label: 'Avg ROI (%)', data: md.values, backgroundColor: '#6366f1' }] }
+});
+</script>
+{% endblock %}

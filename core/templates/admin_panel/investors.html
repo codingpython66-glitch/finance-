@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Investor Management{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-3">2. Investor Management</h2>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-5"><input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search Investor ID or Name..."></div>
+  <div class="col-md-3"><select name="risk" class="form-select"><option value="">All Risk Levels</option><option {% if risk == 'Low' %}selected{% endif %}>Low</option><option {% if risk == 'Medium' %}selected{% endif %}>Medium</option><option {% if risk == 'High' %}selected{% endif %}>High</option></select></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Filter</button></div>
+</form>
+
+<div class="card p-3">
+  <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle">
+      <thead><tr><th>ID</th><th>Name</th><th>Sun / Moon</th><th>Risk</th><th>ROI %</th><th>Status</th><th>Consent</th><th>Manage</th></tr></thead>
+      <tbody>
+        {% for inv in page_obj %}
+        <tr>
+          <td><strong>{{ inv.investor_id }}</strong></td>
+          <td>{{ inv.full_name }}</td>
+          <td>{{ inv.natal_chart.sun_sign }} / {{ inv.natal_chart.moon_sign }}</td>
+          <td>{{ inv.survey.risk_tolerance }}</td>
+          <td class="{% if inv.performance.roi_pct >= 0 %}text-success{% else %}text-danger{% endif %} fw-semibold">{{ inv.performance.roi_pct }}%</td>
+          <td><span class="badge bg-info text-dark">{{ inv.investor_status }}</span></td>
+          <td>{% if inv.consent.is_consented %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-danger">Withdrawn</span>{% endif %}</td>
+          <td>
+            <form method="post" class="d-flex gap-1">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="update_status">
+              <input type="hidden" name="investor_id" value="{{ inv.investor_id }}">
+              <select name="investor_status" class="form-select form-select-sm"><option {% if inv.investor_status == 'Verified' %}selected{% endif %}>Verified</option><option {% if inv.investor_status == 'Pending Review' %}selected{% endif %}>Pending Review</option></select>
+              <select name="consent_status" class="form-select form-select-sm"><option {% if inv.consent.is_consented %}selected{% endif %}>Active</option><option {% if not inv.consent.is_consented %}selected{% endif %}>Withdrawn</option></select>
+              <button class="btn btn-sm btn-outline-primary">Save</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" class="text-center text-muted py-4">No matching investors found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <nav class="mt-2">
+    <ul class="pagination pagination-sm mb-0 justify-content-end">
+      {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ q }}&risk={{ risk }}">Previous</a></li>{% endif %}
+      <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+      {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ q }}&risk={{ risk }}">Next</a></li>{% endif %}
+    </ul>
+  </nav>
+</div>
+{% endblock %}

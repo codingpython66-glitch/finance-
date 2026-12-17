@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-3">2. My Profile</h2>
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card p-4 text-center h-100">
+      <div class="mx-auto rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center mb-3" style="width:96px;height:96px;">
+        <i class="bi bi-person-fill display-4"></i>
+      </div>
+      <h5 class="fw-bold mb-1">{{ inv.full_name }}</h5>
+      <div class="text-secondary small mb-2">{{ inv.investor_id }} &middot; {{ inv.participant_code }}</div>
+      <span class="badge bg-success-subtle text-success border border-success-subtle mx-auto">{{ inv.investor_status }}</span>
+      <hr>
+      <div class="small text-muted">Registered: {{ inv.registration_date }}</div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card p-4 h-100">
+      <form method="post">
+        {% csrf_token %}
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label small fw-semibold">Full Name</label><input type="text" name="full_name" value="{{ inv.full_name }}" class="form-control" required></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold">Email</label><input type="email" name="email" value="{{ user.email }}" class="form-control" required></div>
+          <div class="col-md-4"><label class="form-label small fw-semibold">Gender</label><select name="gender" class="form-select"><option {% if inv.gender == 'Male' %}selected{% endif %}>Male</option><option {% if inv.gender == 'Female' %}selected{% endif %}>Female</option><option {% if inv.gender == 'Other' %}selected{% endif %}>Other</option></select></div>
+          <div class="col-md-4"><label class="form-label small fw-semibold">Age</label><input type="number" name="age" value="{{ inv.age }}" class="form-control"></div>
+          <div class="col-md-4"><label class="form-label small fw-semibold">Education Level</label><select name="education_level" class="form-select"><option {% if inv.education_level == "Bachelor's" %}selected{% endif %}>Bachelor's</option><option {% if inv.education_level == "Master's" %}selected{% endif %}>Master's</option><option {% if inv.education_level == "PhD" %}selected{% endif %}>PhD</option><option {% if inv.education_level == "Professional" %}selected{% endif %}>Professional</option></select></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold">Income Group</label><input type="text" name="income_group" value="{{ inv.income_group }}" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold">Participant Code</label><input type="text" value="{{ inv.participant_code }}" class="form-control" disabled></div>
+        </div>
+        <button class="btn btn-primary mt-4 px-4">Update Profile</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

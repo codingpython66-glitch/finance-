@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Financial Market Analysis{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h2 class="fw-bold mb-0">4. Financial Market Analysis</h2>
+  <form method="get">
+    <select name="ticker" class="form-select form-select-sm" onchange="this.form.submit()">
+      {% for s in stocks %}<option value="{{ s.ticker }}" {% if s.ticker == selected_stock.ticker %}selected{% endif %}>{{ s.ticker }} ({{ s.exchange }}) - {{ s.name }}</option>{% endfor %}
+    </select>
+  </form>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-8">
+    <div class="card p-4 h-100">
+      <h5 class="fw-bold mb-3">{{ selected_stock.ticker }} — Price, EMA(20) &amp; EMA(50) (Demo Data)</h5>
+      <canvas id="priceChart" height="125"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card p-4 h-100">
+      <div class="kpi-label">{{ selected_stock.exchange }} &middot; {{ selected_stock.ticker }}</div>
+      {% with last=prices|last %}
+      <div class="kpi-value mt-1">{% if last %}{{ last.close_price|floatformat:2 }}{% endif %}</div>
+      <div class="text-success fw-semibold small mb-3">+1.25% (Demo Trend)</div>
+      <hr>
+      <div class="d-flex justify-content-between small mb-2"><span>RSI (14):</span><strong>{% if last %}{{ last.indicators.rsi_14 }}{% endif %}</strong></div>
+      <div class="d-flex justify-content-between small mb-2"><span>MACD:</span><strong>{% if last %}{{ last.indicators.macd }}{% endif %}</strong></div>
+      <div class="d-flex justify-content-between small mb-2"><span>EMA 20:</span><strong>{% if last %}{{ last.indicators.ema_20 }}{% endif %}</strong></div>
+      <div class="d-flex justify-content-between small"><span>EMA 50:</span><strong>{% if last %}{{ last.indicators.ema_50 }}{% endif %}</strong></div>
+      {% endwith %}
+    </div>
+  </div>
+</div>
+
+<div class="card p-3">
+  <h5 class="fw-bold">Recent Historical Prices &amp; Technical Indicators</h5>
+  <div class="table-responsive">
+    <table class="table table-sm table-striped">
+      <thead><tr><th>Date</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Adj Close</th><th>Volume</th><th>RSI(14)</th></tr></thead>
+      <tbody>{% for p in prices %}<tr><td>{{ p.date }}</td><td>{{ p.open_price }}</td><td>{{ p.high_price }}</td><td>{{ p.low_price }}</td><td>{{ p.close_price }}</td><td>{{ p.adj_close }}</td><td>{{ p.volume }}</td><td>{{ p.indicators.rsi_14 }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</div>
+<script>
+const m = {{ chart_json|safe }};
+new Chart(document.getElementById('priceChart'), {
+  type: 'line',
+  data: { labels: m.dates, datasets: [
+    { label: 'Close', data: m.close, borderColor: '#2563eb', borderWidth: 2, pointRadius: 0 },
+    { label: 'EMA 20', data: m.ema20, borderColor: '#6366f1', borderWidth: 1.5, pointRadius: 0 },
+    { label: 'EMA 50', data: m.ema50, borderColor: '#f59e0b', borderWidth: 1.5, pointRadius: 0 }
+  ]}
+});
+</script>
+{% endblock %}

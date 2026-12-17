@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-3">9. Generate Reports</h2>
+<div class="row g-3 mb-4">
+  <div class="col-md-3 col-6"><div class="card p-4 text-center h-100"><i class="bi bi-person-badge display-5 text-primary mb-2"></i><h6 class="fw-bold">Profile</h6><a href="{% url 'investor_download_report' 'profile' %}" class="btn btn-outline-primary btn-sm mt-auto">Download CSV</a></div></div>
+  <div class="col-md-3 col-6"><div class="card p-4 text-center h-100"><i class="bi bi-stars display-5 text-warning mb-2"></i><h6 class="fw-bold">Birth Chart</h6><a href="{% url 'investor_download_report' 'birth_chart' %}" class="btn btn-outline-primary btn-sm mt-auto">Download CSV</a></div></div>
+  <div class="col-md-3 col-6"><div class="card p-4 text-center h-100"><i class="bi bi-activity display-5 text-info mb-2"></i><h6 class="fw-bold">Behavioral</h6><a href="{% url 'investor_download_report' 'behavioral' %}" class="btn btn-outline-primary btn-sm mt-auto">Download CSV</a></div></div>
+  <div class="col-md-3 col-6"><div class="card p-4 text-center h-100"><i class="bi bi-graph-up-arrow display-5 text-success mb-2"></i><h6 class="fw-bold">Performance</h6><a href="{% url 'investor_download_report' 'performance' %}" class="btn btn-outline-primary btn-sm mt-auto">Download CSV</a></div></div>
+</div>
+<div class="card p-4 text-center">
+  <h5 class="fw-bold mb-2">Complete Research Summary Report</h5>
+  <p class="text-secondary small mb-3">Download your combined profile, birth chart, behavioral, and performance summary.</p>
+  <div class="d-flex justify-content-center gap-2">
+    <a href="{% url 'investor_download_report' 'summary' %}" class="btn btn-primary px-4"><i class="bi bi-download me-1"></i>Download Report (CSV)</a>
+    <button onclick="window.print()" class="btn btn-outline-secondary px-4"><i class="bi bi-printer me-1"></i>Download PDF (Print)</button>
+  </div>
+</div>
+{% endblock %}

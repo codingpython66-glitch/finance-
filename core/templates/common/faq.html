@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Help / FAQ{% endblock %}
+{% block public_content %}
+<div class="card p-4">
+  <h2 class="fw-bold mb-3">Frequently Asked Questions</h2>
+  <div class="accordion" id="faqAcc">
+    <div class="accordion-item">
+      <h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">1. Does this study assume astrology predicts the market?</button></h2>
+      <div id="q1" class="accordion-collapse collapse show"><div class="accordion-body">No. The study scientifically tests null (H0) and alternative (H1) hypotheses without assuming astrology works beforehand.</div></div>
+    </div>
+    <div class="accordion-item">
+      <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">2. Why are birth time and place needed?</button></h2>
+      <div id="q2" class="accordion-collapse collapse"><div class="accordion-body">Ascendant (Lagna) and house placements depend on exact birth time and geographic coordinates (latitude/longitude).</div></div>
+    </div>
+    <div class="accordion-item">
+      <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">3. Can I withdraw my research consent?</button></h2>
+      <div id="q3" class="accordion-collapse collapse"><div class="accordion-body">Yes, anytime from Section 10 (Settings &amp; Consent) in your Investor Dashboard.</div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

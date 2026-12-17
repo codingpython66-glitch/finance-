@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Machine Learning & Prediction{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-3">7. Machine Learning &amp; Prediction</h2>
+<div class="row g-4 mb-4">
+  <div class="col-lg-8">
+    <div class="card p-4 h-100">
+      <h5 class="fw-bold mb-3">Model Comparison (Accuracy vs. 5-Fold CV)</h5>
+      <canvas id="mlChart" height="125"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card p-4 h-100 d-flex flex-column justify-content-center text-center">
+      <div class="kpi-label">Combined XGBoost Accuracy</div>
+      <div class="display-5 fw-bold text-success my-2">73.6%</div>
+      <div class="small text-secondary">+1.2% vs Conventional (72.4%)</div>
+      <hr>
+      <div class="small text-muted">Astrology-Only RF: 53.1% &middot; Paired t-test p = 0.213</div>
+    </div>
+  </div>
+</div>
+
+<div class="card p-4 mb-4">
+  <h5 class="fw-bold mb-3">Classification &amp; Regression Metrics</h5>
+  <div class="table-responsive">
+    <table class="table table-sm table-striped">
+      <thead><tr><th>Model</th><th>Algorithm</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1 Score</th><th>CV Mean</th></tr></thead>
+      <tbody>{% for m in clf_models %}<tr><td>{{ m.model_name }}</td><td>{{ m.algorithm }}</td><td>{{ m.accuracy }}</td><td>{{ m.precision }}</td><td>{{ m.recall }}</td><td>{{ m.f1_score }}</td><td>{{ m.cv_mean }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card p-4">
+  <h5 class="fw-bold mb-3">Sample Predictions (predictions table)</h5>
+  <table class="table table-sm">
+    <thead><tr><th>Investor</th><th>Predicted Risk</th><th>Predicted ROI</th><th>Features</th></tr></thead>
+    <tbody>{% for p in preds %}<tr><td>{{ p.investor.investor_id }}</td><td><span class="badge bg-primary">{{ p.predicted_risk }}</span></td><td>{{ p.predicted_roi }}%</td><td class="small text-muted">{{ p.feature_summary }}</td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+<script>
+const ml = {{ ml_json|safe }};
+new Chart(document.getElementById('mlChart'), {
+  type: 'bar',
+  data: {
+    labels: ml.labels,
+    datasets: [
+      { label: 'Test Accuracy (%)', data: ml.accuracy, backgroundColor: '#2563eb' },
+      { label: '5-Fold CV (%)', data: ml.cv, backgroundColor: '#10b981' }
+    ]
+  }
+});
+</script>
+{% endblock %}

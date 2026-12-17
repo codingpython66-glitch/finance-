@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Astrology / Birth Chart Analysis{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h2 class="fw-bold mb-0">3. Astrology / Birth Chart Analysis</h2>
+  <form method="get">
+    <select name="investor_id" class="form-select form-select-sm" onchange="this.form.submit()">
+      {% for i in investors %}<option value="{{ i.investor_id }}" {% if i.investor_id == selected_inv.investor_id %}selected{% endif %}>{{ i.investor_id }} - {{ i.full_name }}</option>{% endfor %}
+    </select>
+  </form>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-4">
+    <div class="card p-4 text-center h-100">
+      <h6 class="fw-bold mb-2">Zodiac Wheel</h6>
+      <div class="d-flex justify-content-center">{% include "partials/zodiac_wheel.html" %}</div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card p-4 text-center h-100">
+      <h6 class="fw-bold mb-2">Vedic Kundali Chart</h6>
+      <div class="d-flex justify-content-center">{% include "partials/vedic_chart.html" %}</div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card p-4 h-100">
+      <h5 class="fw-bold mb-3">Birth Chart Summary</h5>
+      <div class="mb-2"><span class="text-muted small">Ascendant:</span> <strong>{{ nc.ascendant }} ({{ nc.asc_degree }}°)</strong></div>
+      <div class="mb-2"><span class="text-muted small">Sun Sign:</span> <strong>{{ nc.sun_sign }} ({{ nc.sun_degree }}°)</strong></div>
+      <div class="mb-2"><span class="text-muted small">Moon Sign:</span> <strong>{{ nc.moon_sign }} ({{ nc.moon_degree }}°)</strong></div>
+      <div class="mb-3"><span class="text-muted small">Dasha:</span> <strong>{% if dasha %}{{ dasha.mahadasha }} &rarr; {{ dasha.antardasha }}{% else %}—{% endif %}</strong></div>
+      <hr>
+      <div class="small text-muted">System: {{ nc.zodiac_system }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card p-3">
+      <h5 class="fw-bold">Planetary Positions</h5>
+      <table class="table table-sm table-striped">
+        <thead><tr><th>Planet</th><th>Sign</th><th>Element</th><th>Degree</th><th>House</th><th>Retrograde</th><th>Strength</th></tr></thead>
+        <tbody>{% for p in planets %}<tr><td>{{ p.planet }}</td><td>{{ p.sign }}</td><td>{{ p.element }}</td><td>{{ p.degree }}°</td><td>{{ p.house }}</td><td>{{ p.is_retrograde|yesno:"Yes,No" }}</td><td>{{ p.strength }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card p-3">
+      <h5 class="fw-bold">Planetary Aspects</h5>
+      <table class="table table-sm">
+        <thead><tr><th>Planet 1</th><th>Aspect</th><th>Planet 2</th><th>Orb</th></tr></thead>
+        <tbody>{% for a in aspects %}<tr><td>{{ a.planet_1 }}</td><td>{{ a.aspect_type }}</td><td>{{ a.planet_2 }}</td><td>{{ a.orb }}°</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

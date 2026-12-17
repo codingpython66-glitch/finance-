@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}About Project{% endblock %}
+{% block public_content %}
+<div class="card p-4 p-md-5">
+  <div class="text-center mb-4">
+    <h2 class="fw-bold mb-1">About Our Project</h2>
+    <p class="text-secondary small">Research &middot; Analyze &middot; Discover</p>
+  </div>
+  <div class="row align-items-center g-4 mb-4">
+    <div class="col-lg-5 text-center">{% include "partials/zodiac_wheel.html" %}</div>
+    <div class="col-lg-7">
+      <p class="text-secondary">A research-based platform to explore the connection between astrology and financial markets using data analytics and machine learning.</p>
+      <h6 class="fw-bold mt-3">Objectives</h6>
+      <ul class="list-unstyled text-secondary">
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Study the relationship between birth charts and investor behavior</li>
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Analyze behavioral &amp; market patterns objectively</li>
+        <li class="mb-0"><i class="bi bi-check-circle-fill text-primary me-2"></i>Build and benchmark predictive machine learning models</li>
+      </ul>
+    </div>
+  </div>
+  <div class="p-3 rounded-3 text-center text-white fw-semibold" style="background:#0f172a;">
+    Knowledge for Better Decisions
+  </div>
+</div>
+{% endblock %}

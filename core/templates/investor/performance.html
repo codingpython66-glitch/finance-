@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Investment Performance{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="fw-bold mb-0">7. Investment Performance</h2>
+  <span class="badge {% if 'Verified' in perf.data_source_type %}bg-success{% else %}bg-warning text-dark{% endif %} px-3 py-2">
+    {{ perf.data_source_type }}
+  </span>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3 col-6"><div class="kpi-card"><div class="kpi-label">Investment Amount</div><div class="kpi-value">₹{{ perf.investment_amount|floatformat:0 }}</div></div></div>
+  <div class="col-md-3 col-6"><div class="kpi-card"><div class="kpi-label">Current Portfolio Value</div><div class="kpi-value">₹{{ perf.current_value|floatformat:0 }}</div></div></div>
+  <div class="col-md-3 col-6"><div class="kpi-card"><div class="kpi-label">Profit / Loss</div><div class="kpi-value {% if perf.profit_loss >= 0 %}text-success{% else %}text-danger{% endif %}">₹{{ perf.profit_loss|floatformat:0 }}</div></div></div>
+  <div class="col-md-3 col-6"><div class="kpi-card"><div class="kpi-label">ROI</div><div class="kpi-value {% if perf.roi_pct >= 0 %}text-success{% else %}text-danger{% endif %}">{{ perf.roi_pct }}%</div></div></div>
+  <div class="col-md-4"><div class="kpi-card"><div class="kpi-label">Sharpe Ratio</div><div class="kpi-value">{{ perf.sharpe_ratio }}</div></div></div>
+  <div class="col-md-4"><div class="kpi-card"><div class="kpi-label">Win Rate</div><div class="kpi-value">{{ perf.win_rate_pct }}%</div></div></div>
+  <div class="col-md-4"><div class="kpi-card"><div class="kpi-label">Avg Holding Period</div><div class="kpi-value">{{ perf.avg_holding_days }} Days ({{ perf.performance_period }})</div></div></div>
+</div>
+<div class="card p-4">
+  <h5 class="fw-bold mb-3">12-Month Portfolio Return Curve (Demo Data)</h5>
+  <canvas id="perfChart" height="100"></canvas>
+</div>
+<script>
+const pd = {{ perf_json|safe }};
+new Chart(document.getElementById('perfChart'), {
+  type: 'line',
+  data: { labels: pd.labels, datasets: [{ label: 'Portfolio Value (₹)', data: pd.values, borderColor: '#10b981', fill: true, backgroundColor: 'rgba(16,185,129,0.12)' }] }
+});
+</script>
+{% endblock %}

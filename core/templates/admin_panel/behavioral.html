@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Behavioral Finance Analysis{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-3">5. Behavioral Finance Analysis</h2>
+<div class="row g-3 mb-4">
+  <div class="col-md-2 col-4"><div class="kpi-card"><div class="kpi-label">Overconfidence</div><div class="kpi-value">{{ avgs.oc|floatformat:1 }}</div></div></div>
+  <div class="col-md-2 col-4"><div class="kpi-card"><div class="kpi-label">Loss Aversion</div><div class="kpi-value">{{ avgs.la|floatformat:1 }}</div></div></div>
+  <div class="col-md-2 col-4"><div class="kpi-card"><div class="kpi-label">Herd Behavior</div><div class="kpi-value">{{ avgs.hb|floatformat:1 }}</div></div></div>
+  <div class="col-md-2 col-4"><div class="kpi-card"><div class="kpi-label">Anchoring</div><div class="kpi-value">{{ avgs.an|floatformat:1 }}</div></div></div>
+  <div class="col-md-2 col-4"><div class="kpi-card"><div class="kpi-label">Confirmation</div><div class="kpi-value">{{ avgs.cb|floatformat:1 }}</div></div></div>
+  <div class="col-md-2 col-4"><div class="kpi-card"><div class="kpi-label">Astro Belief</div><div class="kpi-value">{{ avgs.ab|floatformat:1 }}</div></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card p-4 h-100">
+      <h5 class="fw-bold mb-3">Risk Tolerance Distribution</h5>
+      <canvas id="riskPie" height="220"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card p-3 h-100">
+      <h5 class="fw-bold">Survey Responses (survey_responses)</h5>
+      <div class="table-responsive">
+        <table class="table table-sm table-striped">
+          <thead><tr><th>ID</th><th>Risk</th><th>Overconfidence</th><th>Loss Aversion</th><th>Herd</th><th>Anchoring</th><th>Astro Belief</th><th>ROI %</th></tr></thead>
+          <tbody>{% for s in surveys %}<tr><td>{{ s.investor.investor_id }}</td><td>{{ s.risk_tolerance }}</td><td>{{ s.overconfidence }}</td><td>{{ s.loss_aversion }}</td><td>{{ s.herd_behavior }}</td><td>{{ s.anchoring }}</td><td>{{ s.astrology_belief }}</td><td>{{ s.investor.performance.roi_pct }}%</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const rk = {{ risk_json|safe }};
+new Chart(document.getElementById('riskPie'), {
+  type: 'pie',
+  data: { labels: Object.keys(rk), datasets: [{ data: Object.values(rk), backgroundColor: ['#10b981','#2563eb','#ef4444'] }] }
+});
+</script>
+{% endblock %}

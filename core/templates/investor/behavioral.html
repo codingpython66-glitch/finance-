@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Behavioral Finance{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-3">6. Behavioral Finance Analysis</h2>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card p-4 h-100">
+      <h5 class="fw-bold mb-3">Behavioral Scores vs. Cohort Average</h5>
+      <canvas id="behChart" height="155"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card p-4 text-center mb-3 bg-success-subtle border-success-subtle">
+      <div class="kpi-label text-success">Financial Literacy Score</div>
+      <div class="display-5 fw-bold text-success">{{ b.financial_literacy|floatformat:0 }}%</div>
+    </div>
+    <div class="card p-3">
+      <h6 class="fw-bold mb-2">Score Breakdown</h6>
+      <ul class="list-group list-group-flush small">
+        <li class="list-group-item d-flex justify-content-between px-0"><span>Overconfidence</span><strong>{{ b.overconfidence }}%</strong></li>
+        <li class="list-group-item d-flex justify-content-between px-0"><span>Loss Aversion</span><strong>{{ b.loss_aversion }}%</strong></li>
+        <li class="list-group-item d-flex justify-content-between px-0"><span>Herd Behavior</span><strong>{{ b.herd_behavior }}%</strong></li>
+        <li class="list-group-item d-flex justify-content-between px-0"><span>Anchoring</span><strong>{{ b.anchoring }}%</strong></li>
+        <li class="list-group-item d-flex justify-content-between px-0"><span>Confirmation Bias</span><strong>{{ b.confirmation_bias }}%</strong></li>
+        <li class="list-group-item d-flex justify-content-between px-0"><span>Astrology Belief</span><strong>{{ b.astrology_belief }}%</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+const d = {{ chart_json|safe }};
+new Chart(document.getElementById('behChart'), {
+  type: 'bar',
+  data: {
+    labels: d.labels,
+    datasets: [
+      { label: 'You', data: d.you, backgroundColor: '#6366f1' },
+      { label: 'Cohort Mean', data: d.cohort, backgroundColor: '#94a3b8' }
+    ]
+  }
+});
+</script>
+{% endblock %}

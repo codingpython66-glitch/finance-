@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy{% endblock %}
+{% block public_content %}
+<div class="card p-4 p-md-5">
+  <div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+      <h2 class="fw-bold mb-1">Privacy Policy</h2>
+      <p class="text-secondary small mb-0">Your Privacy, Our Priority</p>
+    </div>
+    <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center" style="width:56px;height:56px;">
+      <i class="bi bi-shield-lock-fill fs-3"></i>
+    </div>
+  </div>
+  <p class="text-secondary">We are committed to protecting your personal data and ensuring transparency in our academic research.</p>
+  <ul class="list-unstyled text-secondary mb-3">
+    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Data Protection:</strong> Anonymized Participant Codes &amp; Investor IDs.</li>
+    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Data Usage:</strong> Strictly for statistical and ML academic evaluation.</li>
+    <li class="mb-0"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Your Rights:</strong> Withdraw research consent anytime in Settings.</li>
+  </ul>
+  <div><a href="{% url 'faq' %}" class="btn btn-primary btn-sm px-4">Read More (FAQ)</a></div>
+</div>
+{% endblock %}

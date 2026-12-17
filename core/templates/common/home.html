@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Home — Interlinking Astrology and Finance{% endblock %}
+{% block public_content %}
+<div class="p-4 p-md-5 mb-4 rounded-4 text-white shadow" style="background: linear-gradient(135deg, #0b1120 0%, #1e293b 65%, #312e81 100%);">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <span class="badge bg-primary mb-3">Django Research Platform &middot; 2 Roles &middot; 19 Tables</span>
+      <h1 class="display-6 fw-bold mb-3">Interlinking Astrology and Finance</h1>
+      <p class="lead text-light opacity-75 mb-4">Evaluating the Predictive Power of Birth Charts in Market Behavior</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <a href="{% url 'about' %}" class="btn btn-primary px-4">Explore Project &rarr;</a>
+        <form method="post" action="{% url 'login' %}">{% csrf_token %}<input type="hidden" name="demo_role" value="INVESTOR"><button class="btn btn-outline-light">Investor Demo</button></form>
+        <form method="post" action="{% url 'login' %}">{% csrf_token %}<input type="hidden" name="demo_role" value="ADMIN"><button class="btn btn-outline-info">Admin Demo</button></form>
+      </div>
+    </div>
+    <div class="col-lg-5 text-center">{% include "partials/zodiac_wheel.html" %}</div>
+  </div>
+</div>
+
+<!-- Our Key Features section matching mockup -->
+<div class="card p-4 mb-4">
+  <h4 class="fw-bold text-center mb-4">Our Key Features</h4>
+  <div class="row g-3 text-center">
+    <div class="col-md-4"><div class="p-3 border rounded-3 h-100 bg-light"><i class="bi bi-stars fs-2 text-primary mb-2 d-block"></i><h6 class="fw-bold">Astrology Analysis</h6><p class="small text-secondary mb-0">Vedic &amp; Western birth charts, planetary positions, aspects &amp; Dasha.</p></div></div>
+    <div class="col-md-4"><div class="p-3 border rounded-3 h-100 bg-light"><i class="bi bi-graph-up-arrow fs-2 text-primary mb-2 d-block"></i><h6 class="fw-bold">Financial Analytics</h6><p class="small text-secondary mb-0">NSE/BSE historical prices, EMA(20/50), RSI(14), MACD &amp; volume.</p></div></div>
+    <div class="col-md-4"><div class="p-3 border rounded-3 h-100 bg-light"><i class="bi bi-lightbulb fs-2 text-primary mb-2 d-block"></i><h6 class="fw-bold">Research Insights</h6><p class="small text-secondary mb-0">Statistical hypothesis testing &amp; ML model comparison.</p></div></div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-3 col-6"><div class="kpi-card"><div class="kpi-label">Registered Investors</div><div class="kpi-value">{{ total_investors }}</div></div></div>
+  <div class="col-md-3 col-6"><div class="kpi-card"><div class="kpi-label">Market Tickers</div><div class="kpi-value">{{ total_stocks }} (NSE/BSE)</div></div></div>
+  <div class="col-md-3 col-6"><div class="kpi-card"><div class="kpi-label">Dashboards</div><div class="kpi-value">2 Roles</div></div></div>
+  <div class="col-md-3 col-6"><div class="kpi-card"><div class="kpi-label">Database Schema</div><div class="kpi-value">19 Tables</div></div></div>
+</div>
+{% endblock %}

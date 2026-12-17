@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Investment Questionnaire{% endblock %}
+{% block content %}
+<div class="card p-4">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h2 class="fw-bold mb-0">5. Investment Questionnaire</h2>
+    <span class="badge bg-primary">Step 1 of 1 &middot; Complete</span>
+  </div>
+  <div class="progress mb-4" style="height: 6px;"><div class="progress-bar bg-primary" style="width: 100%"></div></div>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-md-4"><label class="form-label small fw-semibold">Experience (Years)</label><input type="number" name="experience_years" value="{{ q.experience_years }}" class="form-control"></div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Investment Type</label><select name="investment_type" class="form-select"><option {% if q.investment_type == 'Equity' %}selected{% endif %}>Equity</option><option {% if q.investment_type == 'Mutual Funds' %}selected{% endif %}>Mutual Funds</option><option {% if q.investment_type == 'Derivatives' %}selected{% endif %}>Derivatives</option><option {% if q.investment_type == 'Mixed' %}selected{% endif %}>Mixed</option></select></div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Trading Frequency</label><select name="trading_frequency" class="form-select"><option {% if q.trading_frequency == 'Daily' %}selected{% endif %}>Daily</option><option {% if q.trading_frequency == 'Weekly' %}selected{% endif %}>Weekly</option><option {% if q.trading_frequency == 'Monthly' %}selected{% endif %}>Monthly</option><option {% if q.trading_frequency == 'Long-Term' %}selected{% endif %}>Long-Term</option></select></div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Decision Method</label><input type="text" name="decision_method" value="{{ q.decision_method }}" class="form-control"></div>
+      <div class="col-md-4">
+        <label class="form-label small fw-semibold d-block">Horizon</label>
+        <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="horizon" value="Short-Term" {% if q.horizon == 'Short-Term' %}checked{% endif %}><label class="form-check-label">Short-Term</label></div>
+        <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="horizon" value="Long-Term" {% if q.horizon == 'Long-Term' %}checked{% endif %}><label class="form-check-label">Long-Term</label></div>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small fw-semibold d-block">Risk Tolerance</label>
+        <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="risk_tolerance" value="Low" {% if q.risk_tolerance == 'Low' %}checked{% endif %}><label class="form-check-label">Low</label></div>
+        <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="risk_tolerance" value="Medium" {% if q.risk_tolerance == 'Medium' %}checked{% endif %}><label class="form-check-label">Medium</label></div>
+        <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="risk_tolerance" value="High" {% if q.risk_tolerance == 'High' %}checked{% endif %}><label class="form-check-label">High</label></div>
+      </div>
+      <div class="col-md-6"><label class="form-label small fw-semibold">Investment Knowledge</label><select name="investment_knowledge" class="form-select"><option {% if q.investment_knowledge == 'Beginner' %}selected{% endif %}>Beginner</option><option {% if q.investment_knowledge == 'Intermediate' %}selected{% endif %}>Intermediate</option><option {% if q.investment_knowledge == 'Advanced' %}selected{% endif %}>Advanced</option></select></div>
+      <div class="col-md-6"><label class="form-label small fw-semibold">Financial Goals</label><input type="text" name="financial_goals" value="{{ q.financial_goals }}" class="form-control"></div>
+    </div>
+    <button class="btn btn-primary mt-4 px-4">Save Questionnaire</button>
+  </form>
+</div>
+{% endblock %}

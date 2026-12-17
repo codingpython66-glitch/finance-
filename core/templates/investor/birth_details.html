@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Birth Details{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-3">3. Birth Details</h2>
+<div class="card p-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <form method="post">
+        {% csrf_token %}
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label small fw-semibold">Date of Birth</label><input type="date" name="date_of_birth" value="{{ bd.date_of_birth|date:'Y-m-d' }}" class="form-control" required></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold">Time of Birth</label><input type="time" name="time_of_birth" value="{{ bd.time_of_birth|time:'H:i' }}" class="form-control" required></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold">Birth Place</label><select name="birth_place" class="form-select">{% for c in cities %}<option {% if bd.birth_place == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold">Birth Time Accuracy</label><select name="birth_time_accuracy" class="form-select"><option {% if bd.birth_time_accuracy == 'Exact (Hospital Record)' %}selected{% endif %}>Exact (Hospital Record)</option><option {% if bd.birth_time_accuracy == 'Approximate (±15 min)' %}selected{% endif %}>Approximate (±15 min)</option><option {% if bd.birth_time_accuracy == 'Estimated' %}selected{% endif %}>Estimated</option></select></div>
+          <div class="col-md-4"><label class="form-label small fw-semibold">Latitude</label><input type="number" step="0.0001" name="latitude" value="{{ bd.latitude }}" class="form-control"></div>
+          <div class="col-md-4"><label class="form-label small fw-semibold">Longitude</label><input type="number" step="0.0001" name="longitude" value="{{ bd.longitude }}" class="form-control"></div>
+          <div class="col-md-4"><label class="form-label small fw-semibold">Time Zone</label><input type="text" name="timezone" value="{{ bd.timezone }}" class="form-control"></div>
+        </div>
+        <button class="btn btn-primary mt-4 px-4"><i class="bi bi-stars me-1"></i>Generate Chart &amp; Save</button>
+      </form>
+    </div>
+    <div class="col-lg-5 text-center">
+      {% include "partials/zodiac_wheel.html" %}
+      <div class="small text-muted mt-2">Astronomical coordinate &amp; Swiss Ephemeris ready</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

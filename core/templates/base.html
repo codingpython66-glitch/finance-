@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Astrology & Finance Research{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --navy-bg: #0f172a;
+      --accent-purple: #6366f1;
+      --accent-blue: #2563eb;
+      --pos-green: #10b981;
+      --neg-red: #ef4444;
+    }
+    body { background-color: #f8fafc; color: #0f172a; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 265px; flex-shrink: 0; background: var(--navy-bg); color: #e2e8f0;
+      transition: margin-left .2s ease;
+    }
+    .sidebar.collapsed { margin-left: -265px; }
+    .sidebar .nav-link {
+      color: #cbd5e1; border-radius: .5rem; margin-bottom: 3px; font-size: .9rem; padding: .55rem .85rem;
+    }
+    .sidebar .nav-link:hover, .sidebar .nav-link.active { background: var(--accent-purple); color: #fff; }
+    .main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .topbar { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: .65rem 1.25rem; }
+    .kpi-card { border: 1px solid #e2e8f0; border-radius: .75rem; background: #fff; padding: 1rem 1.25rem; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+    .kpi-label { font-size: .75rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
+    .kpi-value { font-size: 1.5rem; font-weight: 700; color: #0f172a; }
+    .card { border: 1px solid #e2e8f0; border-radius: .75rem; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
+    .btn-primary { background-color: var(--accent-purple); border-color: var(--accent-purple); }
+    .btn-primary:hover { background-color: #4f46e5; border-color: #4f46e5; }
+    .app-footer { background: #ffffff; border-top: 1px solid #e2e8f0; font-size: .82rem; color: #64748b; }
+    @media (max-width: 991.98px) { .sidebar { display: none; } }
+  </style>
+</head>
+<body>
+{% if user.is_authenticated and user.app_user %}
+  <div class="app-shell">
+    <!-- Desktop Collapsible Sidebar -->
+    <aside id="desktopSidebar" class="sidebar p-3 d-none d-lg-flex flex-column">
+      <a href="{% url 'home' %}" class="text-white text-decoration-none fw-bold fs-5 mb-1">
+        <i class="bi bi-stars text-info me-1"></i> AstroFinance
+      </a>
+      <div class="small text-secondary mb-3">
+        {{ user.app_user.role }} Portal
+        {% if user.app_user.role == 'INVESTOR' %}&middot; {{ user.app_user.investor.investor_id }}{% endif %}
+      </div>
+      {% include "partials/sidebar_nav.html" %}
+    </aside>
+
+    <!-- Mobile Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-start bg-dark text-light" tabindex="-1" id="mobileSidebar">
+      <div class="offcanvas-header border-bottom border-secondary">
+        <h5 class="offcanvas-title fw-bold"><i class="bi bi-stars text-info me-1"></i> AstroFinance</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column">
+        {% include "partials/sidebar_nav.html" %}
+      </div>
+    </div>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <header class="topbar d-flex align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-sm btn-outline-secondary d-none d-lg-inline-flex" onclick="document.getElementById('desktopSidebar').classList.toggle('collapsed')" title="Toggle sidebar">
+            <i class="bi bi-layout-sidebar"></i>
+          </button>
+          <button class="btn btn-sm btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" title="Open menu">
+            <i class="bi bi-list"></i>
+          </button>
+          <nav aria-label="breadcrumb" class="d-none sm-block d-sm-block">
+            <ol class="breadcrumb mb-0 small">
+              <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-decoration-none">AstroFinance</a></li>
+              <li class="breadcrumb-item">{{ user.app_user.role|title }}</li>
+              <li class="breadcrumb-item active">{{ breadcrumb|default:"Dashboard" }}</li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge bg-light text-dark border d-none d-md-inline">Demo Research Data</span>
+          <div class="dropdown">
+            <button class="btn btn-sm btn-light border position-relative" data-bs-toggle="dropdown" title="Notifications">
+              <i class="bi bi-bell"></i>
+              <span class="position-absolute top-0 start-100 translate-middle p-1 bg-primary border border-light rounded-circle"></span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm small" style="min-width: 260px;">
+              <li class="dropdown-header fw-bold">Research Notifications</li>
+              <li><span class="dropdown-item-text">19-table schema active &amp; synced.</span></li>
+              <li><span class="dropdown-item-text text-muted">Sample demo data loaded.</span></li>
+            </ul>
+          </div>
+          <div class="dropdown">
+            <button class="btn btn-sm btn-light border dropdown-toggle" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle me-1"></i>{{ user.username }}
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm small">
+              <li><a class="dropdown-item" href="{% url 'dashboard_redirect' %}">Dashboard</a></li>
+              {% if user.app_user.role == 'INVESTOR' %}
+                <li><a class="dropdown-item" href="{% url 'investor_settings' %}">Settings &amp; Consent</a></li>
+              {% endif %}
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="{% url 'logout' %}">Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-grow-1 p-3 p-md-4">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+        {% endfor %}
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="app-footer px-4 py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span><strong>Academic Research Platform:</strong> Interlinking Astrology and Finance (Not an investment advisory or trading system).</span>
+        <span>Demo Data &middot; 19-Table Compatible</span>
+      </footer>
+    </div>
+  </div>
+{% else %}
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background:#0f172a;">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="{% url 'home' %}"><i class="bi bi-stars text-info me-1"></i> AstroFinance</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#pubNav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="pubNav">
+        <div class="navbar-nav ms-auto gap-1 align-items-lg-center">
+          <a class="nav-link" href="{% url 'home' %}">Home</a>
+          <a class="nav-link" href="{% url 'about' %}">About Project</a>
+          <a class="nav-link" href="{% url 'faq' %}">Help / FAQ</a>
+          <a class="nav-link" href="{% url 'privacy' %}">Privacy Policy</a>
+          <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+          <a class="btn btn-outline-light btn-sm ms-lg-2" href="{% url 'login' %}">Login</a>
+          <a class="btn btn-primary btn-sm" href="{% url 'register' %}">Register</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main class="container py-4" style="min-height: calc(100vh - 120px);">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    {% endfor %}
+    {% block public_content %}{% endblock %}
+  </main>
+  <footer class="app-footer py-3">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>&copy; 2026–2027 AstroFinance Research Project &middot; Academic Research Only (Not Financial Advice).</span>
+      <span><a href="{% url 'privacy' %}" class="text-decoration-none me-3">Privacy</a><a href="{% url 'contact' %}" class="text-decoration-none">Contact</a></span>
+    </div>
+  </footer>
+{% endif %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

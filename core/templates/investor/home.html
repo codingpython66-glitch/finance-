@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Investor Dashboard Home{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <div>
+    <h2 class="fw-bold mb-0">Welcome, {{ inv.full_name }}!</h2>
+    <p class="text-secondary mb-0">Investor ID: <strong>{{ inv.investor_id }}</strong> &middot; Code: <strong>{{ inv.participant_code }}</strong></p>
+  </div>
+  <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2">Demo Research Data</span>
+</div>
+
+<!-- Completion Ring + 3 Status Tiles matching mockup -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3 col-6">
+    <div class="kpi-card text-center h-100 d-flex flex-column justify-content-center align-items-center">
+      <div class="rounded-circle border border-4 border-success d-flex align-items-center justify-content-center mb-1" style="width:64px;height:64px;">
+        <span class="fw-bold text-success">100%</span>
+      </div>
+      <div class="small fw-semibold">Complete</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6"><div class="kpi-card text-center h-100"><i class="bi bi-calendar-check fs-4 text-primary"></i><div class="kpi-label mt-1">Birth</div><div class="fw-bold text-success">Complete &#10003;</div></div></div>
+  <div class="col-md-3 col-6"><div class="kpi-card text-center h-100"><i class="bi bi-stars fs-4 text-warning"></i><div class="kpi-label mt-1">Chart</div><div class="fw-bold text-success">Ready &#10003;</div></div></div>
+  <div class="col-md-3 col-6"><div class="kpi-card text-center h-100"><i class="bi bi-ui-checks fs-4 text-info"></i><div class="kpi-label mt-1">Survey</div><div class="fw-bold text-success">Complete &#10003;</div></div></div>
+</div>
+
+<div class="card p-4 mb-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="fw-bold mb-0">Your Research Summary (Demo Data)</h5>
+    <a href="{% url 'investor_research' %}" class="btn btn-primary btn-sm">View Details</a>
+  </div>
+  <canvas id="invHomeBar" height="95"></canvas>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-4"><div class="kpi-card"><div class="kpi-label">Risk Tolerance</div><div class="kpi-value">{{ inv.survey.risk_tolerance }}</div></div></div>
+  <div class="col-md-4"><div class="kpi-card"><div class="kpi-label">Investment Experience</div><div class="kpi-value">{{ inv.survey.experience_years }} Years</div></div></div>
+  <div class="col-md-4"><div class="kpi-card"><div class="kpi-label">Annual ROI (Demo)</div><div class="kpi-value text-success">{{ inv.performance.roi_pct }}%</div></div></div>
+</div>
+
+<script>
+new Chart(document.getElementById('invHomeBar'), {
+  type: 'bar',
+  data: {
+    labels: ['Overconfidence', 'Loss Aversion', 'Herd Behavior', 'Anchoring', 'Literacy', 'Astro Belief'],
+    datasets: [{ label: 'Your Score', data: [{{ inv.survey.overconfidence }}, {{ inv.survey.loss_aversion }}, {{ inv.survey.herd_behavior }}, {{ inv.survey.anchoring }}, {{ inv.survey.financial_literacy }}, {{ inv.survey.astrology_belief }}], backgroundColor: '#6366f1', borderRadius: 4 }]
+  },
+  options: { plugins: { legend: { display: false } } }
+});
+</script>
+{% endblock %}
