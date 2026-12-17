@@ -1,78 +1,126 @@
 {% extends "base.html" %}
-{% block title %}Home — Interlinking Astrology and Finance{% endblock %}
+{% load static %}
+{% block title %}Interlinking Astrology and Finance{% endblock %}
 {% block public_content %}
-<div class="card overflow-hidden border-0 shadow-lg my-2">
-  <div class="row g-0 align-items-stretch">
-    <!-- Left Content Panel -->
-    <div class="col-lg-7 p-4 p-md-5 d-flex flex-column justify-content-center" style="background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);">
-      <span class="badge bg-primary-subtle text-primary border border-primary-subtle mb-3 align-self-start px-3 py-2">
-        <i class="bi bi-stars me-1"></i> Django Research Platform &middot; 2 Roles &middot; 19 Tables
+<!-- 1. Full-Width Cosmic Navy Hero Banner -->
+<div class="rounded-4 overflow-hidden shadow-lg text-white mb-4" style="background: radial-gradient(circle at 72% 45%, #1d4ed8 0%, #0b1e4d 45%, #050f2c 100%);">
+  <div class="row g-0 align-items-center">
+    <div class="col-lg-6 p-4 p-md-5">
+      <span class="badge rounded-pill px-3 py-2 mb-3" style="background: rgba(99,102,241,0.35); border: 1px solid rgba(165,180,252,0.4);">
+        <i class="bi bi-flask me-1"></i> Research Project
       </span>
-      <h1 class="display-5 fw-bold text-dark mb-3" style="letter-spacing: -0.02em;">
-        Interlinking Astrology and Finance
+      <h1 class="display-5 fw-bold mb-2" style="line-height:1.12;">
+        Interlinking Astrology<br>and <span style="color:#fbbf24;">Finance</span>
       </h1>
-      <p class="lead text-secondary mb-4">
-        Evaluating the Predictive Power of Birth Charts in Market Behavior
-      </p>
-      <div class="row g-2 mb-4 small text-secondary">
-        <div class="col-sm-4 d-flex align-items-center"><i class="bi bi-check-circle-fill text-primary me-2"></i>Astrology Insights</div>
-        <div class="col-sm-4 d-flex align-items-center"><i class="bi bi-check-circle-fill text-primary me-2"></i>Market Analytics</div>
-        <div class="col-sm-4 d-flex align-items-center"><i class="bi bi-check-circle-fill text-primary me-2"></i>ML Research</div>
-      </div>
+      <p class="fs-5 text-light mb-2">Evaluating the Predictive Power of Birth Charts in Market Behavior</p>
+      <p class="small text-light opacity-75 mb-4">Explore the connection between your birth chart, investment behavior and financial market trends.</p>
       <div class="d-flex gap-2 flex-wrap">
-        <a href="{% url 'register' %}" class="btn btn-primary px-4 py-2 fw-semibold">Get Started</a>
-        <a href="{% url 'about' %}" class="btn btn-outline-primary px-4 py-2 fw-semibold">Learn More</a>
-        <form method="post" action="{% url 'login' %}">{% csrf_token %}<input type="hidden" name="demo_role" value="INVESTOR"><button class="btn btn-outline-dark py-2">Investor Demo</button></form>
-        <form method="post" action="{% url 'login' %}">{% csrf_token %}<input type="hidden" name="demo_role" value="ADMIN"><button class="btn btn-dark py-2">Admin Demo</button></form>
+        <a href="{% url 'about' %}" class="btn px-4 py-2 fw-semibold text-white rounded-pill" style="background: linear-gradient(90deg, #6366f1, #4f46e5);">Explore Project &rarr;</a>
+        <form method="post" action="{% url 'login' %}">{% csrf_token %}<input type="hidden" name="demo_role" value="INVESTOR"><button class="btn btn-outline-light rounded-pill px-3 py-2"><i class="bi bi-play-circle me-1"></i>Investor Demo</button></form>
+        <form method="post" action="{% url 'login' %}">{% csrf_token %}<input type="hidden" name="demo_role" value="ADMIN"><button class="btn btn-outline-warning rounded-pill px-3 py-2"><i class="bi bi-shield-lock me-1"></i>Admin Demo</button></form>
       </div>
     </div>
-
-    <!-- Right Cosmic Zodiac & Rising Gold Bars SVG Panel -->
-    <div class="col-lg-5 p-4 p-md-5 d-flex align-items-center justify-content-center" style="background: radial-gradient(circle at 60% 40%, #1e3a8a 0%, #071739 85%);">
-      <svg viewBox="0 0 360 320" class="w-100" style="max-width: 340px;" aria-label="Zodiac Wheel and Rising Financial Bars">
+    <div class="col-lg-6 p-4 text-center">
+      <svg viewBox="0 0 420 270" class="w-100" style="max-width:420px;" aria-label="Zodiac Wheel and Rising Financial Charts">
         <defs>
-          <radialGradient id="sunGlow" cx="50%" cy="45%" r="50%">
-            <stop offset="0%" stop-color="#fde68a" stop-opacity="0.9"/>
-            <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#071739" stop-opacity="0"/>
+          <radialGradient id="heroGlow" cx="50%" cy="48%" r="50%">
+            <stop offset="0%" stop-color="#fde68a" stop-opacity="0.95"/>
+            <stop offset="40%" stop-color="#f59e0b" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#050f2c" stop-opacity="0"/>
           </radialGradient>
-          <linearGradient id="goldBar" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#fde047"/>
-            <stop offset="100%" stop-color="#d97706"/>
+          <linearGradient id="coinGold" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#b45309"/><stop offset="50%" stop-color="#fde047"/><stop offset="100%" stop-color="#d97706"/>
           </linearGradient>
         </defs>
-        <!-- Cosmic Glow -->
-        <circle cx="175" cy="135" r="125" fill="url(#sunGlow)"/>
-        <!-- Zodiac Rings -->
-        <circle cx="175" cy="135" r="108" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-opacity="0.6"/>
-        <circle cx="175" cy="135" r="82" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-opacity="0.8"/>
-        <circle cx="175" cy="135" r="46" fill="none" stroke="#60a5fa" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <!-- Background candlesticks -->
+        <g fill="#3b82f6" opacity="0.28">
+          <rect x="20" y="190" width="8" height="45" rx="2"/><rect x="38" y="175" width="8" height="55" rx="2"/>
+          <rect x="56" y="155" width="8" height="65" rx="2"/><rect x="74" y="165" width="8" height="50" rx="2"/>
+          <rect x="92" y="140" width="8" height="75" rx="2"/><rect x="320" y="75" width="10" height="80" rx="2"/>
+          <rect x="340" y="55" width="10" height="90" rx="2"/><rect x="360" y="40" width="10" height="100" rx="2"/>
+        </g>
+        <!-- Cosmic Zodiac Wheel -->
+        <circle cx="195" cy="128" r="112" fill="url(#heroGlow)"/>
+        <circle cx="195" cy="128" r="98" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-opacity="0.65"/>
+        <circle cx="195" cy="128" r="74" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-opacity="0.85"/>
+        <circle cx="195" cy="128" r="42" fill="none" stroke="#60a5fa" stroke-width="1.2" stroke-dasharray="4 3"/>
         <g stroke="#93c5fd" stroke-opacity="0.35" stroke-width="1">
-          <line x1="175" y1="27" x2="175" y2="243"/>
-          <line x1="67" y1="135" x2="283" y2="135"/>
-          <line x1="99" y1="59" x2="251" y2="211"/>
-          <line x1="251" y1="59" x2="99" y2="211"/>
+          <line x1="195" y1="30" x2="195" y2="226"/><line x1="97" y1="128" x2="293" y2="128"/>
+          <line x1="126" y1="59" x2="264" y2="197"/><line x1="264" y1="59" x2="126" y2="197"/>
         </g>
         <g fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">
-          <text x="175" y="44">&#9800;</text><text x="235" y="64">&#9801;</text>
-          <text x="268" y="112">&#9802;</text><text x="268" y="166">&#9803;</text>
-          <text x="235" y="212">&#9804;</text><text x="175" y="232">&#9805;</text>
-          <text x="115" y="212">&#9806;</text><text x="82" y="166">&#9807;</text>
-          <text x="82" y="112">&#9808;</text><text x="115" y="64">&#9809;</text>
+          <text x="195" y="44">&#9800;</text><text x="250" y="64">&#9801;</text>
+          <text x="280" y="108">&#9802;</text><text x="280" y="156">&#9803;</text>
+          <text x="250" y="198">&#9804;</text><text x="195" y="216">&#9805;</text>
+          <text x="140" y="198">&#9806;</text><text x="110" y="156">&#9807;</text>
+          <text x="110" y="108">&#9808;</text><text x="140" y="64">&#9809;</text>
         </g>
-        <!-- Center Star -->
-        <circle cx="175" cy="135" r="8" fill="#fef08a"/>
-        <!-- Rising Golden Financial Bars -->
-        <rect x="85"  y="245" width="28" height="45" rx="4" fill="url(#goldBar)" opacity="0.95"/>
-        <rect x="125" y="225" width="28" height="65" rx="4" fill="url(#goldBar)" opacity="0.95"/>
-        <rect x="165" y="200" width="28" height="90" rx="4" fill="url(#goldBar)" opacity="0.95"/>
-        <rect x="205" y="170" width="28" height="120" rx="4" fill="url(#goldBar)" opacity="0.95"/>
-        <rect x="245" y="135" width="28" height="155" rx="4" fill="url(#goldBar)" opacity="0.95"/>
-        <!-- Rising Trend Arrow -->
-        <path d="M 75 245 L 175 190 L 295 112" fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>
-        <polygon points="304,106 283,108 293,124" fill="#fde047"/>
+        <circle cx="195" cy="128" r="9" fill="#fef08a"/>
+        <!-- Rising Gold Coin Stacks -->
+        <g>
+          <rect x="250" y="220" width="32" height="35" rx="4" fill="url(#coinGold)"/>
+          <rect x="290" y="195" width="32" height="60" rx="4" fill="url(#coinGold)"/>
+          <rect x="330" y="165" width="32" height="90" rx="4" fill="url(#coinGold)"/>
+          <rect x="370" y="130" width="32" height="125" rx="4" fill="url(#coinGold)"/>
+        </g>
+        <!-- Glowing Blue Rising Arrow -->
+        <path d="M 235 232 L 315 170 L 395 68" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+        <polygon points="402,58 380,66 396,82" fill="#38bdf8"/>
       </svg>
     </div>
   </div>
+</div>
+
+<!-- 2. Key Features Strip -->
+<div class="card p-3 mb-4">
+  <div class="row g-2 align-items-center text-center text-md-start">
+    <div class="col-lg-2 fw-bold text-primary ps-md-3">Key Features</div>
+    <div class="col-6 col-lg-2"><div class="d-flex align-items-center gap-2"><span class="rounded-circle bg-primary-subtle text-primary p-2"><i class="bi bi-stars"></i></span><span class="small fw-semibold">Astrology Analysis</span></div></div>
+    <div class="col-6 col-lg-2"><div class="d-flex align-items-center gap-2"><span class="rounded-circle bg-info-subtle text-info p-2"><i class="bi bi-graph-up"></i></span><span class="small fw-semibold">Financial Analysis</span></div></div>
+    <div class="col-6 col-lg-2"><div class="d-flex align-items-center gap-2"><span class="rounded-circle bg-success-subtle text-success p-2"><i class="bi bi-activity"></i></span><span class="small fw-semibold">Behavioral Finance</span></div></div>
+    <div class="col-6 col-lg-2"><div class="d-flex align-items-center gap-2"><span class="rounded-circle bg-warning-subtle text-warning p-2"><i class="bi bi-pie-chart"></i></span><span class="small fw-semibold">Statistical Analysis</span></div></div>
+    <div class="col-12 col-lg-2"><div class="d-flex align-items-center gap-2"><span class="rounded-circle bg-danger-subtle text-danger p-2"><i class="bi bi-cpu"></i></span><span class="small fw-semibold">Machine Learning</span></div></div>
+  </div>
+</div>
+
+<!-- 3. About Our Project & Our Objectives -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-7">
+    <div class="card p-4 h-100">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-5 text-center">
+          <img src="{% static 'images/about_bg.png' %}" alt="Astrology and Finance Research" class="img-fluid rounded-3" style="max-height:185px; object-fit:contain;">
+        </div>
+        <div class="col-md-7">
+          <h4 class="fw-bold mb-2">About Our Project</h4>
+          <p class="small text-secondary mb-3">This research project bridges the ancient wisdom of astrology with modern financial analytics to test whether birth charts provide measurable insights into investor behavior using data science and machine learning.</p>
+          <a href="{% url 'about' %}" class="btn btn-primary btn-sm rounded-pill px-3">Learn More &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card p-4 h-100">
+      <h4 class="fw-bold mb-3"><i class="bi bi-bullseye text-primary me-2"></i>Our Objectives</h4>
+      <ul class="list-unstyled small text-secondary mb-0">
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Analyze the relationship between birth charts and financial decisions</li>
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Study investor behavior through astrological and psychological factors</li>
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Use data-driven ML models to evaluate predictive patterns</li>
+        <li class="mb-0"><i class="bi bi-check-circle-fill text-primary me-2"></i>Provide research-based insights (academic study, not financial advice)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 4. How It Works (5 Steps) -->
+<div class="text-center mb-3">
+  <h4 class="fw-bold">How It Works</h4>
+</div>
+<div class="row g-3 text-center mb-2">
+  <div class="col-md"><div class="card p-3 h-100"><span class="badge bg-primary rounded-pill mx-auto mb-2">1</span><i class="bi bi-person-plus fs-4 text-primary mb-1"></i><div class="fw-bold small">Register</div><div class="text-muted" style="font-size:.78rem;">Create your account</div></div></div>
+  <div class="col-md"><div class="card p-3 h-100"><span class="badge bg-primary rounded-pill mx-auto mb-2">2</span><i class="bi bi-calendar-check fs-4 text-primary mb-1"></i><div class="fw-bold small">Enter Details</div><div class="text-muted" style="font-size:.78rem;">Add birth &amp; survey data</div></div></div>
+  <div class="col-md"><div class="card p-3 h-100"><span class="badge bg-primary rounded-pill mx-auto mb-2">3</span><i class="bi bi-graph-up-arrow fs-4 text-primary mb-1"></i><div class="fw-bold small">Get Analysis</div><div class="text-muted" style="font-size:.78rem;">Explore research results</div></div></div>
+  <div class="col-md"><div class="card p-3 h-100"><span class="badge bg-primary rounded-pill mx-auto mb-2">4</span><i class="bi bi-file-earmark-arrow-down fs-4 text-primary mb-1"></i><div class="fw-bold small">Download Reports</div><div class="text-muted" style="font-size:.78rem;">Get PDF &amp; CSV insights</div></div></div>
+  <div class="col-md"><div class="card p-3 h-100"><span class="badge bg-primary rounded-pill mx-auto mb-2">5</span><i class="bi bi-trophy fs-4 text-warning mb-1"></i><div class="fw-bold small">Informed Insights</div><div class="text-muted" style="font-size:.78rem;">Objective research findings</div></div></div>
 </div>
 {% endblock %}
