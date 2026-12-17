@@ -2,7 +2,7 @@
 {% load static %}
 {% block title %}Home — Interlinking Astrology and Finance{% endblock %}
 {% block public_content %}
-<div class="card overflow-hidden mb-4 border-0 shadow">
+<div class="card overflow-hidden border-0 shadow my-3">
   <div class="row g-0 align-items-stretch">
     <div class="col-lg-7 p-4 p-md-5 d-flex flex-column justify-content-center" style="background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);">
       <span class="badge bg-primary-subtle text-primary border border-primary-subtle mb-3 align-self-start">Django Research Platform &middot; 2 Roles &middot; 19 Tables</span>
@@ -20,16 +20,9 @@
         <form method="post" action="{% url 'login' %}">{% csrf_token %}<input type="hidden" name="demo_role" value="ADMIN"><button class="btn btn-dark">Admin Demo</button></form>
       </div>
     </div>
-    <div class="col-lg-5 p-0 text-center d-flex align-items-center justify-content-center" style="background: #0b1536; min-height: 340px;">
-      <img src="{% static 'images/hero_bg.png' %}" alt="Astrology and Finance Visual" class="img-fluid w-100 h-100" style="object-fit: cover; max-height: 380px;">
+    <div class="col-lg-5 p-0 text-center d-flex align-items-center justify-content-center" style="background: #0b1536; min-height: 360px;">
+      <img src="{% static 'images/hero_bg.png' %}" alt="Astrology and Finance Visual" class="img-fluid w-100 h-100" style="object-fit: cover; max-height: 420px;">
     </div>
   </div>
-</div>
-
-<div class="row g-3">
-  <div class="col-md-3 col-6"><div class="kpi-card"><div class="kpi-label">Registered Investors</div><div class="kpi-value">{{ total_investors }}</div></div></div>
-  <div class="col-md-3 col-6"><div class="kpi-card"><div class="kpi-label">Market Tickers</div><div class="kpi-value">{{ total_stocks }} (NSE/BSE)</div></div></div>
-  <div class="col-md-3 col-6"><div class="kpi-card"><div class="kpi-label">Dashboards</div><div class="kpi-value">2 Roles</div></div></div>
-  <div class="col-md-3 col-6"><div class="kpi-card"><div class="kpi-label">Database Schema</div><div class="kpi-value">19 Tables</div></div></div>
 </div>
 {% endblock %}
