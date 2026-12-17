@@ -9,43 +9,48 @@
   <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2">Demo Research Data</span>
 </div>
 
-<!-- Completion Ring + 3 Status Tiles matching mockup -->
+<!-- 3 Soft-Tinted Summary Cards matching Page 8 of DOCX -->
 <div class="row g-3 mb-4">
-  <div class="col-md-3 col-6">
-    <div class="kpi-card text-center h-100 d-flex flex-column justify-content-center align-items-center">
-      <div class="rounded-circle border border-4 border-success d-flex align-items-center justify-content-center mb-1" style="width:64px;height:64px;">
-        <span class="fw-bold text-success">100%</span>
-      </div>
-      <div class="small fw-semibold">Complete</div>
-    </div>
-  </div>
-  <div class="col-md-3 col-6"><div class="kpi-card text-center h-100"><i class="bi bi-calendar-check fs-4 text-primary"></i><div class="kpi-label mt-1">Birth</div><div class="fw-bold text-success">Complete &#10003;</div></div></div>
-  <div class="col-md-3 col-6"><div class="kpi-card text-center h-100"><i class="bi bi-stars fs-4 text-warning"></i><div class="kpi-label mt-1">Chart</div><div class="fw-bold text-success">Ready &#10003;</div></div></div>
-  <div class="col-md-3 col-6"><div class="kpi-card text-center h-100"><i class="bi bi-ui-checks fs-4 text-info"></i><div class="kpi-label mt-1">Survey</div><div class="fw-bold text-success">Complete &#10003;</div></div></div>
+  <div class="col-md-4"><div class="kpi-card bg-success-subtle border-success-subtle"><div class="kpi-label text-success">Total Investments</div><div class="kpi-value">₹{{ inv.performance.investment_amount|floatformat:0 }}</div></div></div>
+  <div class="col-md-4"><div class="kpi-card bg-primary-subtle border-primary-subtle"><div class="kpi-label text-primary">Portfolio Growth</div><div class="kpi-value text-success">+{{ inv.performance.roi_pct }}%</div></div></div>
+  <div class="col-md-4"><div class="kpi-card bg-warning-subtle border-warning-subtle"><div class="kpi-label text-warning">Active Reports</div><div class="kpi-value">5 <span class="fs-6 fw-normal text-muted">Available</span></div></div></div>
 </div>
 
+<!-- Investment Growth Overview Line Chart -->
 <div class="card p-4 mb-4">
   <div class="d-flex justify-content-between align-items-center mb-3">
-    <h5 class="fw-bold mb-0">Your Research Summary (Demo Data)</h5>
-    <a href="{% url 'investor_research' %}" class="btn btn-primary btn-sm">View Details</a>
+    <h5 class="fw-bold mb-0">Investment Growth Overview</h5>
+    <a href="{% url 'investor_performance' %}" class="btn btn-outline-primary btn-sm">View Details</a>
   </div>
-  <canvas id="invHomeBar" height="95"></canvas>
+  <canvas id="invHomeLine" height="95"></canvas>
 </div>
 
-<div class="row g-3">
-  <div class="col-md-4"><div class="kpi-card"><div class="kpi-label">Risk Tolerance</div><div class="kpi-value">{{ inv.survey.risk_tolerance }}</div></div></div>
-  <div class="col-md-4"><div class="kpi-card"><div class="kpi-label">Investment Experience</div><div class="kpi-value">{{ inv.survey.experience_years }} Years</div></div></div>
-  <div class="col-md-4"><div class="kpi-card"><div class="kpi-label">Annual ROI (Demo)</div><div class="kpi-value text-success">{{ inv.performance.roi_pct }}%</div></div></div>
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card p-4 h-100">
+      <h5 class="fw-bold mb-2">Birth Chart Summary</h5>
+      <p class="small text-secondary mb-0">Ascendant: <strong>{{ inv.natal_chart.ascendant }}</strong> &middot; Sun: <strong>{{ inv.natal_chart.sun_sign }}</strong> &middot; Moon: <strong>{{ inv.natal_chart.moon_sign }}</strong>{% if dasha %} &middot; Mahadasha: <strong>{{ dasha.mahadasha }}</strong>{% endif %}</p>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-4 h-100">
+      <h5 class="fw-bold mb-2">Recent Astrological &amp; Study Events</h5>
+      <ul class="list-group list-group-flush small">
+        {% for ev in events|slice:":2" %}
+          <li class="list-group-item px-0"><strong>{{ ev.event_name }}</strong> ({{ ev.event_date }}) &mdash; {{ ev.description }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
 </div>
 
 <script>
-new Chart(document.getElementById('invHomeBar'), {
-  type: 'bar',
+new Chart(document.getElementById('invHomeLine'), {
+  type: 'line',
   data: {
-    labels: ['Overconfidence', 'Loss Aversion', 'Herd Behavior', 'Anchoring', 'Literacy', 'Astro Belief'],
-    datasets: [{ label: 'Your Score', data: [{{ inv.survey.overconfidence }}, {{ inv.survey.loss_aversion }}, {{ inv.survey.herd_behavior }}, {{ inv.survey.anchoring }}, {{ inv.survey.financial_literacy }}, {{ inv.survey.astrology_belief }}], backgroundColor: '#6366f1', borderRadius: 4 }]
-  },
-  options: { plugins: { legend: { display: false } } }
+    labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+    datasets: [{ label: 'Portfolio Value (₹)', data: [500000, 512000, 524000, 535000, 548000, {{ inv.performance.current_value }}], borderColor: '#1d4ed8', backgroundColor: 'rgba(29,78,216,0.1)', fill: true, tension: 0.35 }]
+  }
 });
 </script>
 {% endblock %}

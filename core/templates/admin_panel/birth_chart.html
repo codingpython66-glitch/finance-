@@ -1,8 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Astrology / Birth Chart Analysis{% endblock %}
+{% load static %}
+{% block title %}Admin Astrology Analysis{% endblock %}
 {% block content %}
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-  <h2 class="fw-bold mb-0">3. Astrology / Birth Chart Analysis</h2>
+  <h2 class="fw-bold mb-0">3. Admin Astrology Analysis</h2>
   <form method="get">
     <select name="investor_id" class="form-select form-select-sm" onchange="this.form.submit()">
       {% for i in investors %}<option value="{{ i.investor_id }}" {% if i.investor_id == selected_inv.investor_id %}selected{% endif %}>{{ i.investor_id }} - {{ i.full_name }}</option>{% endfor %}
@@ -13,8 +14,8 @@
 <div class="row g-4 mb-4">
   <div class="col-lg-4">
     <div class="card p-4 text-center h-100">
-      <h6 class="fw-bold mb-2">Zodiac Wheel</h6>
-      <div class="d-flex justify-content-center">{% include "partials/zodiac_wheel.html" %}</div>
+      <h6 class="fw-bold mb-2">Cosmic Zodiac Wheel</h6>
+      <img src="{% static 'images/admin_astro_wheel.png' %}" alt="Cosmic Zodiac Wheel" class="img-fluid mx-auto rounded-circle" style="max-height: 230px;">
     </div>
   </div>
   <div class="col-lg-4">

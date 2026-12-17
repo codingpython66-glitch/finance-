@@ -1,21 +1,22 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}About Project{% endblock %}
 {% block public_content %}
 <div class="card p-4 p-md-5 mb-4">
   <div class="row align-items-center g-4">
     <div class="col-lg-7">
       <h2 class="fw-bold mb-3">About Our Project</h2>
-      <p class="text-secondary">Interlinking Astrology and Finance is an innovative empirical research platform that combines Vedic astrology, behavioral finance, and financial market analytics to evaluate whether birth charts hold predictive power in investor behavior.</p>
+      <p class="text-secondary">Interlinking Astrology and Finance is an innovative platform that combines Vedic astrology and financial analytics to evaluate market behavior and help investors make smarter, research-backed decisions.</p>
       <a href="{% url 'faq' %}" class="btn btn-primary px-4 mt-2">Know More</a>
     </div>
-    <div class="col-lg-5 text-center p-3 rounded-4" style="background: #0b1536;">
-      {% include "partials/zodiac_wheel.html" %}
+    <div class="col-lg-5 text-center">
+      <img src="{% static 'images/about_bg.png' %}" alt="About Astrology and Finance" class="img-fluid rounded-4 shadow-sm" style="max-height: 260px; object-fit: cover;">
     </div>
   </div>
 </div>
 <div class="row g-3 text-center">
-  <div class="col-md-4"><div class="kpi-card"><i class="bi bi-grid-fill fs-3 text-primary"></i><div class="kpi-value mt-1">25+</div><div class="small text-secondary">Interactive Pages</div></div></div>
-  <div class="col-md-4"><div class="kpi-card"><i class="bi bi-shield-check fs-3 text-success"></i><div class="kpi-value mt-1">100%</div><div class="small text-secondary">Secure &amp; Anonymized</div></div></div>
-  <div class="col-md-4"><div class="kpi-card"><i class="bi bi-cpu-fill fs-3 text-warning"></i><div class="kpi-value mt-1">Smart</div><div class="small text-secondary">ML &amp; Statistical Analytics</div></div></div>
+  <div class="col-md-4"><div class="kpi-card"><i class="bi bi-grid-fill fs-3 text-primary"></i><div class="kpi-value mt-1">25+</div><div class="small text-secondary">Features</div></div></div>
+  <div class="col-md-4"><div class="kpi-card"><i class="bi bi-shield-check fs-3 text-success"></i><div class="kpi-value mt-1">100%</div><div class="small text-secondary">Secure</div></div></div>
+  <div class="col-md-4"><div class="kpi-card"><i class="bi bi-cpu-fill fs-3 text-warning"></i><div class="kpi-value mt-1">Smart</div><div class="small text-secondary">Analytics</div></div></div>
 </div>
 {% endblock %}
