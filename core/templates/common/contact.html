@@ -1,33 +1,63 @@
 {% extends "base.html" %}
-{% block title %}Contact Us{% endblock %}
+{% load static %}
+{% block title %}Contact Us — Interlinking Astrology and Finance{% endblock %}
 {% block public_content %}
-<div class="card p-4 p-md-5">
-  <h2 class="fw-bold mb-4">Contact Us</h2>
-  <div class="row g-4">
-    <div class="col-md-5">
-      <div class="d-flex align-items-center gap-3 p-3 border rounded-3 mb-3">
-        <i class="bi bi-geo-alt-fill fs-4 text-primary"></i>
-        <div><div class="fw-bold small">Our Address</div><div class="text-secondary small">Ahmedabad, Gujarat, India</div></div>
+<!-- Cosmic Navy Hero Banner -->
+<div class="rounded-4 overflow-hidden shadow-lg text-white mb-4" style="background: radial-gradient(circle at 72% 45%, #1d4ed8 0%, #0b1e4d 45%, #050f2c 100%);">
+  <div class="row g-0 align-items-center">
+    <div class="col-lg-7 p-4 p-md-5">
+      <h1 class="display-5 fw-bold mb-2">Contact <span style="color:#fbbf24;">Us</span></h1>
+      <p class="text-light opacity-75 mb-0">We'd love to hear from you! Get in touch with us for any queries, suggestions, or research support.</p>
+    </div>
+    <div class="col-lg-5 p-3 text-center">
+      <img src="{% static 'images/hero_bg.png' %}" alt="Contact Research Team" class="img-fluid rounded-3" style="max-height:180px; object-fit:contain;">
+    </div>
+  </div>
+</div>
+
+<!-- 3-Column Contact Layout -->
+<div class="row g-4">
+  <!-- Left Contact Info Cards -->
+  <div class="col-lg-3">
+    <div class="card p-3 mb-2"><div class="d-flex align-items-center gap-3"><span class="rounded-circle bg-primary text-white p-2"><i class="bi bi-envelope"></i></span><div><div class="fw-bold small">Email Us</div><div class="small text-primary">research@astrofinance.edu</div><div class="text-muted" style="font-size:.72rem;">We reply within 24 hours</div></div></div></div>
+    <div class="card p-3 mb-2"><div class="d-flex align-items-center gap-3"><span class="rounded-circle bg-primary text-white p-2"><i class="bi bi-telephone"></i></span><div><div class="fw-bold small">Call Us</div><div class="small">+91 98765 43210</div><div class="text-muted" style="font-size:.72rem;">Mon - Sat: 9 AM – 6 PM</div></div></div></div>
+    <div class="card p-3 mb-2"><div class="d-flex align-items-center gap-3"><span class="rounded-circle bg-primary text-white p-2"><i class="bi bi-geo-alt"></i></span><div><div class="fw-bold small">Our Location</div><div class="small">Ahmedabad, Gujarat, India</div></div></div></div>
+    <div class="card p-3 mb-2"><div class="d-flex align-items-center gap-3"><span class="rounded-circle bg-primary text-white p-2"><i class="bi bi-clock"></i></span><div><div class="fw-bold small">Working Hours</div><div class="small">Mon - Sat: 9:00 AM – 6:00 PM</div></div></div></div>
+    <div class="card p-3 bg-primary-subtle border-primary-subtle text-center"><div class="fw-bold small text-primary"><i class="bi bi-handshake me-1"></i>Let's Connect</div><div class="text-muted" style="font-size:.74rem;">Together for research insights</div></div>
+  </div>
+
+  <!-- Center Send Us a Message Form -->
+  <div class="col-lg-5">
+    <div class="card overflow-hidden h-100">
+      <div class="p-3 text-white fw-bold" style="background: linear-gradient(90deg, #4f46e5, #6366f1);">
+        <i class="bi bi-send me-2"></i>Send Us a Message
       </div>
-      <div class="d-flex align-items-center gap-3 p-3 border rounded-3 mb-3">
-        <i class="bi bi-envelope-fill fs-4 text-primary"></i>
-        <div><div class="fw-bold small">Email Us</div><div class="text-secondary small">research@astrofinance.edu</div></div>
-      </div>
-      <div class="d-flex align-items-center gap-3 p-3 border rounded-3">
-        <i class="bi bi-calendar-check-fill fs-4 text-primary"></i>
-        <div><div class="fw-bold small">Research Timeline</div><div class="text-secondary small">17 Dec 2026 – 27 Jan 2027</div></div>
+      <div class="p-4">
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3"><label class="form-label small fw-semibold"><i class="bi bi-person me-1 text-primary"></i>Your Name *</label><input type="text" name="name" class="form-control" placeholder="Enter your name" required></div>
+          <div class="mb-3"><label class="form-label small fw-semibold"><i class="bi bi-envelope me-1 text-primary"></i>Your Email *</label><input type="email" name="email" class="form-control" placeholder="Enter your email address" required></div>
+          <div class="mb-3"><label class="form-label small fw-semibold"><i class="bi bi-list-ul me-1 text-primary"></i>Subject</label><select class="form-select"><option>Research Inquiry</option><option>Participant Support</option><option>Feedback</option></select></div>
+          <div class="mb-3"><label class="form-label small fw-semibold"><i class="bi bi-chat-text me-1 text-primary"></i>Your Message *</label><textarea name="message" rows="3" class="form-control" placeholder="Write your message here..." required></textarea></div>
+          <button class="btn btn-primary w-100 py-2 fw-semibold"><i class="bi bi-send me-1"></i>Send Message</button>
+        </form>
       </div>
     </div>
-    <div class="col-md-7">
-      <form method="post">
-        {% csrf_token %}
-        <div class="row g-3">
-          <div class="col-md-6"><label class="form-label small fw-semibold">Name</label><input type="text" name="name" class="form-control" required></div>
-          <div class="col-md-6"><label class="form-label small fw-semibold">Email</label><input type="email" name="email" class="form-control" required></div>
-          <div class="col-12"><label class="form-label small fw-semibold">Message</label><textarea name="message" rows="4" class="form-control" required></textarea></div>
-        </div>
-        <button class="btn btn-primary mt-3 px-4">Send Message</button>
-      </form>
+  </div>
+
+  <!-- Right Support & Feedback Card -->
+  <div class="col-lg-4">
+    <div class="card p-4 text-center h-100 d-flex flex-column justify-content-between">
+      <div>
+        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3"><i class="bi bi-headset me-1"></i>Research Support</span>
+        <div class="my-3"><i class="bi bi-person-workspace display-1 text-primary"></i></div>
+        <h5 class="fw-bold">Academic Assistance</h5>
+        <p class="small text-secondary">Need help submitting birth details, completing the behavioral questionnaire, or exporting reports?</p>
+      </div>
+      <div class="p-3 rounded-3 bg-primary-subtle text-dark small fst-italic">
+        &ldquo;Your feedback helps us improve our research and analytics.&rdquo;<br>
+        <strong class="fst-normal text-primary">&mdash; Interlinking Astrology and Finance Team</strong>
+      </div>
     </div>
   </div>
 </div>

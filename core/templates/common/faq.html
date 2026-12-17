@@ -1,20 +1,72 @@
 {% extends "base.html" %}
-{% block title %}Help / FAQ{% endblock %}
+{% load static %}
+{% block title %}Research Methodology & FAQ — Interlinking Astrology and Finance{% endblock %}
 {% block public_content %}
-<div class="card p-4">
-  <h2 class="fw-bold mb-3">Frequently Asked Questions</h2>
-  <div class="accordion" id="faqAcc">
-    <div class="accordion-item">
-      <h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">1. Does this study assume astrology predicts the market?</button></h2>
-      <div id="q1" class="accordion-collapse collapse show"><div class="accordion-body">No. The study scientifically tests null (H0) and alternative (H1) hypotheses without assuming astrology works beforehand.</div></div>
+<!-- Cosmic Navy Hero Banner -->
+<div class="rounded-4 overflow-hidden shadow-lg text-white mb-4" style="background: radial-gradient(circle at 72% 45%, #1d4ed8 0%, #0b1e4d 45%, #050f2c 100%);">
+  <div class="row g-0 align-items-center">
+    <div class="col-lg-7 p-4 p-md-5">
+      <h1 class="display-5 fw-bold mb-2">Research <span style="color:#fbbf24;">Methodology</span></h1>
+      <p class="text-light opacity-75 mb-2">A Scientific Approach to Explore the Connection Between Astrology and Financial Market Behavior</p>
+      <div class="small text-light opacity-75"><i class="bi bi-house-door me-1"></i> Home &rsaquo; Research &rsaquo; Methodology &amp; FAQ</div>
     </div>
-    <div class="accordion-item">
-      <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">2. Why are birth time and place needed?</button></h2>
-      <div id="q2" class="accordion-collapse collapse"><div class="accordion-body">Ascendant (Lagna) and house placements depend on exact birth time and geographic coordinates (latitude/longitude).</div></div>
+    <div class="col-lg-5 p-3 text-center">
+      <img src="{% static 'images/hero_bg.png' %}" alt="Research Methodology" class="img-fluid rounded-3" style="max-height:190px; object-fit:contain;">
     </div>
-    <div class="accordion-item">
-      <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">3. Can I withdraw my research consent?</button></h2>
-      <div id="q3" class="accordion-collapse collapse"><div class="accordion-body">Yes, anytime from Section 10 (Settings &amp; Consent) in your Investor Dashboard.</div></div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Left Methodology Overview Sidebar -->
+  <div class="col-lg-3">
+    <div class="card p-3 mb-3">
+      <h6 class="fw-bold mb-3"><i class="bi bi-diagram-3 text-primary me-2"></i>Methodology Overview</h6>
+      <div class="list-group list-group-flush small">
+        <div class="list-group-item px-0"><span class="badge bg-primary rounded-pill me-2">1</span>Data Collection</div>
+        <div class="list-group-item px-0"><span class="badge bg-primary rounded-pill me-2">2</span>Data Analysis</div>
+        <div class="list-group-item px-0"><span class="badge bg-primary rounded-pill me-2">3</span>Statistical Methods</div>
+        <div class="list-group-item px-0"><span class="badge bg-primary rounded-pill me-2">4</span>Machine Learning</div>
+        <div class="list-group-item px-0"><span class="badge bg-primary rounded-pill me-2">5</span>Result Evaluation</div>
+      </div>
+    </div>
+    <div class="card p-3 text-white text-center" style="background: linear-gradient(135deg, #0b1e4d, #1e3a8a);">
+      <img src="{% static 'images/admin_astro_wheel.png' %}" alt="Cosmic Science" class="img-fluid rounded-circle mx-auto mb-2" style="max-height:110px;">
+      <div class="small fw-semibold">Combining Ancient Wisdom with Modern Science</div>
+    </div>
+  </div>
+
+  <!-- Right Main Content -->
+  <div class="col-lg-9">
+    <div class="card p-4 mb-4">
+      <h5 class="fw-bold mb-2"><i class="bi bi-bullseye text-primary me-2"></i>Our Research Methodology</h5>
+      <p class="small text-secondary mb-3">Our research follows a systematic, data-driven approach to analyze the relationship between birth chart characteristics and investor behavior in financial markets using statistical tests and machine learning.</p>
+      <h6 class="fw-bold mb-3"><i class="bi bi-gear text-primary me-2"></i>Research Steps</h6>
+      <div class="row g-2 text-center">
+        <div class="col-md"><div class="p-3 border rounded-3 h-100 bg-light"><span class="badge bg-primary rounded-pill mb-2">1</span><div class="fw-bold small">Data Collection</div><div class="text-muted" style="font-size:.75rem;">Birth &amp; market data</div></div></div>
+        <div class="col-md"><div class="p-3 border rounded-3 h-100 bg-light"><span class="badge bg-primary rounded-pill mb-2">2</span><div class="fw-bold small">Data Analysis</div><div class="text-muted" style="font-size:.75rem;">Astro &amp; financial patterns</div></div></div>
+        <div class="col-md"><div class="p-3 border rounded-3 h-100 bg-light"><span class="badge bg-primary rounded-pill mb-2">3</span><div class="fw-bold small">Statistical Methods</div><div class="text-muted" style="font-size:.75rem;">ANOVA, Chi-Square, r</div></div></div>
+        <div class="col-md"><div class="p-3 border rounded-3 h-100 bg-light"><span class="badge bg-primary rounded-pill mb-2">4</span><div class="fw-bold small">Machine Learning</div><div class="text-muted" style="font-size:.75rem;">RF, XGBoost, Regression</div></div></div>
+        <div class="col-md"><div class="p-3 border rounded-3 h-100 bg-light"><span class="badge bg-primary rounded-pill mb-2">5</span><div class="fw-bold small">Result Evaluation</div><div class="text-muted" style="font-size:.75rem;">Objective conclusions</div></div></div>
+      </div>
+    </div>
+
+    <!-- Frequently Asked Questions -->
+    <div class="card p-4">
+      <h5 class="fw-bold mb-3">Frequently Asked Questions</h5>
+      <div class="accordion" id="faqAcc">
+        <div class="accordion-item">
+          <h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">1. Does this study assume astrology predicts the market?</button></h2>
+          <div id="q1" class="accordion-collapse collapse show"><div class="accordion-body small">No. The study scientifically tests null (H0) and alternative (H1) hypotheses without assuming astrology works beforehand.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">2. Why are birth time and place needed?</button></h2>
+          <div id="q2" class="accordion-collapse collapse"><div class="accordion-body small">Ascendant (Lagna) and house placements depend on exact birth time and geographic coordinates (latitude/longitude).</div></div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">3. Can I withdraw my research consent?</button></h2>
+          <div id="q3" class="accordion-collapse collapse"><div class="accordion-body small">Yes, anytime from Section 10 (Settings &amp; Preferences) in your Investor Dashboard.</div></div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
