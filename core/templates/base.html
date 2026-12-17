@@ -18,7 +18,7 @@
       --neg-red: #ef4444;
     }
     body {
-      background: radial-gradient(circle at top left, #dbeafe 0%, #f0f6ff 45%, #e0ecff 100%) fixed;
+      background: url('/static/images/page_bg.png') center center / cover fixed no-repeat;
       color: #0f172a;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
@@ -36,14 +36,14 @@
     }
     .sidebar .nav-link:hover, .sidebar .nav-link.active { background: var(--royal-blue); color: #fff; }
     .main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-    .topbar { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: .65rem 1.25rem; }
-    .kpi-card { border: 1px solid #dbeafe; border-radius: .75rem; background: rgba(255, 255, 255, 0.94); padding: 1rem 1.25rem; box-shadow: 0 2px 8px rgba(15,23,42,.05); }
+    .topbar { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(147, 197, 253, 0.45); padding: .65rem 1.25rem; }
+    .kpi-card { border: 1px solid rgba(147, 197, 253, 0.5); border-radius: .85rem; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(10px); padding: 1rem 1.25rem; box-shadow: 0 4px 14px rgba(15,23,42,.06); }
     .kpi-label { font-size: .75rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
     .kpi-value { font-size: 1.5rem; font-weight: 700; color: #0f172a; }
-    .card { border: 1px solid #dbeafe; border-radius: .75rem; background: rgba(255, 255, 255, 0.94); box-shadow: 0 2px 8px rgba(15,23,42,.05); }
+    .card { border: 1px solid rgba(147, 197, 253, 0.5); border-radius: .85rem; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(10px); box-shadow: 0 4px 14px rgba(15,23,42,.06); }
     .btn-primary { background-color: var(--royal-blue); border-color: var(--royal-blue); }
     .btn-primary:hover { background-color: #1e40af; border-color: #1e40af; }
-    .app-footer { background: #ffffff; border-top: 1px solid #e2e8f0; font-size: .82rem; color: #64748b; }
+    .app-footer { background: #071739; border-top: 1px solid #1e3a8a; font-size: .82rem; color: #e2e8f0; }
     @media (max-width: 991.98px) { .sidebar { display: none; } }
   </style>
 </head>
@@ -135,7 +135,7 @@
     </div>
   </div>
 {% else %}
-  <nav class="navbar navbar-expand-lg navbar-dark" style="background:#0f172a;">
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background:#071739;">
     <div class="container">
       <a class="navbar-brand fw-bold" href="{% url 'home' %}"><i class="bi bi-stars text-info me-1"></i> AstroFinance</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#pubNav"><span class="navbar-toggler-icon"></span></button>
