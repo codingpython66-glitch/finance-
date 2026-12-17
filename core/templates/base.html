@@ -23,6 +23,9 @@
       background: url('/static/images/page_bg.png') center center / cover fixed no-repeat;
       color: #0f172a;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     body.dark-mode {
@@ -259,7 +262,7 @@
       </div>
     </div>
   </nav>
-  <main class="container py-4" style="min-height: calc(100vh - 120px);">
+  <main class="container py-4 flex-grow-1 d-flex flex-column justify-content-center">
     {% for message in messages %}
     <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show">{{ message }}<button
         type="button" class="btn-close" data-bs-dismiss="alert"></button></div>

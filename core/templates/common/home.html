@@ -1,27 +1,77 @@
 {% extends "base.html" %}
-{% load static %}
 {% block title %}Home — Interlinking Astrology and Finance{% endblock %}
 {% block public_content %}
-<div class="card overflow-hidden border-0 shadow my-3">
+<div class="card overflow-hidden border-0 shadow-lg my-2">
   <div class="row g-0 align-items-stretch">
-    <div class="col-lg-7 p-4 p-md-5 d-flex flex-column justify-content-center" style="background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);">
-      <span class="badge bg-primary-subtle text-primary border border-primary-subtle mb-3 align-self-start">Django Research Platform &middot; 2 Roles &middot; 19 Tables</span>
-      <h1 class="display-6 fw-bold text-dark mb-2">Interlinking Astrology and Finance</h1>
-      <p class="text-secondary mb-3">Evaluating the Predictive Power of Birth Charts in Market Behavior</p>
-      <ul class="list-unstyled text-secondary small mb-4">
-        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Astrology Insights</li>
-        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Financial Analytics</li>
-        <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Smarter Investment Decisions</li>
-      </ul>
+    <!-- Left Content Panel -->
+    <div class="col-lg-7 p-4 p-md-5 d-flex flex-column justify-content-center" style="background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);">
+      <span class="badge bg-primary-subtle text-primary border border-primary-subtle mb-3 align-self-start px-3 py-2">
+        <i class="bi bi-stars me-1"></i> Django Research Platform &middot; 2 Roles &middot; 19 Tables
+      </span>
+      <h1 class="display-5 fw-bold text-dark mb-3" style="letter-spacing: -0.02em;">
+        Interlinking Astrology and Finance
+      </h1>
+      <p class="lead text-secondary mb-4">
+        Evaluating the Predictive Power of Birth Charts in Market Behavior
+      </p>
+      <div class="row g-2 mb-4 small text-secondary">
+        <div class="col-sm-4 d-flex align-items-center"><i class="bi bi-check-circle-fill text-primary me-2"></i>Astrology Insights</div>
+        <div class="col-sm-4 d-flex align-items-center"><i class="bi bi-check-circle-fill text-primary me-2"></i>Market Analytics</div>
+        <div class="col-sm-4 d-flex align-items-center"><i class="bi bi-check-circle-fill text-primary me-2"></i>ML Research</div>
+      </div>
       <div class="d-flex gap-2 flex-wrap">
-        <a href="{% url 'register' %}" class="btn btn-primary px-4">Get Started</a>
-        <a href="{% url 'about' %}" class="btn btn-outline-primary px-4">Learn More</a>
-        <form method="post" action="{% url 'login' %}">{% csrf_token %}<input type="hidden" name="demo_role" value="INVESTOR"><button class="btn btn-outline-dark">Investor Demo</button></form>
-        <form method="post" action="{% url 'login' %}">{% csrf_token %}<input type="hidden" name="demo_role" value="ADMIN"><button class="btn btn-dark">Admin Demo</button></form>
+        <a href="{% url 'register' %}" class="btn btn-primary px-4 py-2 fw-semibold">Get Started</a>
+        <a href="{% url 'about' %}" class="btn btn-outline-primary px-4 py-2 fw-semibold">Learn More</a>
+        <form method="post" action="{% url 'login' %}">{% csrf_token %}<input type="hidden" name="demo_role" value="INVESTOR"><button class="btn btn-outline-dark py-2">Investor Demo</button></form>
+        <form method="post" action="{% url 'login' %}">{% csrf_token %}<input type="hidden" name="demo_role" value="ADMIN"><button class="btn btn-dark py-2">Admin Demo</button></form>
       </div>
     </div>
-    <div class="col-lg-5 p-3 text-center d-flex align-items-center justify-content-center" style="background: #0b1536;">
-      <img src="{% static 'images/hero_bg.png' %}" alt="Astrology and Finance Visual" class="img-fluid rounded-3" style="max-height: 360px; width: 100%; object-fit: contain;">
+
+    <!-- Right Cosmic Zodiac & Rising Gold Bars SVG Panel -->
+    <div class="col-lg-5 p-4 p-md-5 d-flex align-items-center justify-content-center" style="background: radial-gradient(circle at 60% 40%, #1e3a8a 0%, #071739 85%);">
+      <svg viewBox="0 0 360 320" class="w-100" style="max-width: 340px;" aria-label="Zodiac Wheel and Rising Financial Bars">
+        <defs>
+          <radialGradient id="sunGlow" cx="50%" cy="45%" r="50%">
+            <stop offset="0%" stop-color="#fde68a" stop-opacity="0.9"/>
+            <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#071739" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="goldBar" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fde047"/>
+            <stop offset="100%" stop-color="#d97706"/>
+          </linearGradient>
+        </defs>
+        <!-- Cosmic Glow -->
+        <circle cx="175" cy="135" r="125" fill="url(#sunGlow)"/>
+        <!-- Zodiac Rings -->
+        <circle cx="175" cy="135" r="108" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-opacity="0.6"/>
+        <circle cx="175" cy="135" r="82" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-opacity="0.8"/>
+        <circle cx="175" cy="135" r="46" fill="none" stroke="#60a5fa" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <g stroke="#93c5fd" stroke-opacity="0.35" stroke-width="1">
+          <line x1="175" y1="27" x2="175" y2="243"/>
+          <line x1="67" y1="135" x2="283" y2="135"/>
+          <line x1="99" y1="59" x2="251" y2="211"/>
+          <line x1="251" y1="59" x2="99" y2="211"/>
+        </g>
+        <g fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">
+          <text x="175" y="44">&#9800;</text><text x="235" y="64">&#9801;</text>
+          <text x="268" y="112">&#9802;</text><text x="268" y="166">&#9803;</text>
+          <text x="235" y="212">&#9804;</text><text x="175" y="232">&#9805;</text>
+          <text x="115" y="212">&#9806;</text><text x="82" y="166">&#9807;</text>
+          <text x="82" y="112">&#9808;</text><text x="115" y="64">&#9809;</text>
+        </g>
+        <!-- Center Star -->
+        <circle cx="175" cy="135" r="8" fill="#fef08a"/>
+        <!-- Rising Golden Financial Bars -->
+        <rect x="85"  y="245" width="28" height="45" rx="4" fill="url(#goldBar)" opacity="0.95"/>
+        <rect x="125" y="225" width="28" height="65" rx="4" fill="url(#goldBar)" opacity="0.95"/>
+        <rect x="165" y="200" width="28" height="90" rx="4" fill="url(#goldBar)" opacity="0.95"/>
+        <rect x="205" y="170" width="28" height="120" rx="4" fill="url(#goldBar)" opacity="0.95"/>
+        <rect x="245" y="135" width="28" height="155" rx="4" fill="url(#goldBar)" opacity="0.95"/>
+        <!-- Rising Trend Arrow -->
+        <path d="M 75 245 L 175 190 L 295 112" fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>
+        <polygon points="304,106 283,108 293,124" fill="#fde047"/>
+      </svg>
     </div>
   </div>
 </div>
