@@ -1,22 +1,146 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}About Project{% endblock %}
+{% block title %}About Our Project — Interlinking Astrology and Finance{% endblock %}
 {% block public_content %}
-<div class="card p-4 p-md-5 mb-4">
-  <div class="row align-items-center g-4">
-    <div class="col-lg-7">
-      <h2 class="fw-bold mb-3">About Our Project</h2>
-      <p class="text-secondary">Interlinking Astrology and Finance is an innovative platform that combines Vedic astrology and financial analytics to evaluate market behavior and help investors make smarter, research-backed decisions.</p>
-      <a href="{% url 'faq' %}" class="btn btn-primary px-4 mt-2">Know More</a>
+<!-- 1. Cosmic Navy Hero Banner -->
+<div class="rounded-4 overflow-hidden shadow-lg text-white mb-4" style="background: radial-gradient(circle at 72% 45%, #1d4ed8 0%, #0b1e4d 45%, #050f2c 100%);">
+  <div class="row g-0 align-items-center">
+    <div class="col-lg-7 p-4 p-md-5">
+      <h1 class="display-5 fw-bold mb-2">About Our <span style="color:#fbbf24;">Project</span></h1>
+      <p class="fs-5 text-light mb-3">Interlinking Astrology and Finance: Evaluating the Predictive Power of Birth Charts in Market Behavior</p>
+      <div class="small text-light opacity-75">
+        <i class="bi bi-house-door me-1"></i> Home &rsaquo; About Project
+      </div>
     </div>
-    <div class="col-lg-5 text-center p-3 rounded-4" style="background: #0b1536;">
-      <img src="{% static 'images/about_bg.png' %}" alt="About Astrology and Finance" class="img-fluid rounded-3" style="max-height: 280px; width: 100%; object-fit: contain;">
+    <div class="col-lg-5 p-3 text-center">
+      <img src="{% static 'images/hero_bg.png' %}" alt="Zodiac Wheel and Rising Gold Coins" class="img-fluid rounded-3" style="max-height:210px; object-fit:contain;">
     </div>
   </div>
 </div>
-<div class="row g-3 text-center">
-  <div class="col-md-4"><div class="kpi-card"><i class="bi bi-grid-fill fs-3 text-primary"></i><div class="kpi-value mt-1">25+</div><div class="small text-secondary">Features</div></div></div>
-  <div class="col-md-4"><div class="kpi-card"><i class="bi bi-shield-check fs-3 text-success"></i><div class="kpi-value mt-1">100%</div><div class="small text-secondary">Secure</div></div></div>
-  <div class="col-md-4"><div class="kpi-card"><i class="bi bi-cpu-fill fs-3 text-warning"></i><div class="kpi-value mt-1">Smart</div><div class="small text-secondary">Analytics</div></div></div>
+
+<!-- 2. Project Introduction & Research Background -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-6">
+    <div class="card p-4 h-100">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-7">
+          <h5 class="fw-bold mb-2"><i class="bi bi-lightbulb-fill text-warning me-2"></i>Project Introduction</h5>
+          <p class="small text-secondary mb-0">This research project explores the connection between Vedic astrology and financial market behavior. We analyze whether birth chart characteristics and astrological factors provide meaningful insights into investment decisions, risk tolerance, and market performance.</p>
+        </div>
+        <div class="col-md-5 text-center">
+          <img src="{% static 'images/login_bg.png' %}" alt="Astrology Chart" class="img-fluid rounded-3" style="max-height:145px; object-fit:contain;">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card p-4 h-100">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-7">
+          <h5 class="fw-bold mb-2"><i class="bi bi-bullseye text-primary me-2"></i>Research Background</h5>
+          <p class="small text-secondary mb-0">Astrology has been studied for centuries to understand human behavior, while financial markets are analyzed through quantitative analytics. This project bridges both fields using Python data science and machine learning to test empirical correlations.</p>
+        </div>
+        <div class="col-md-5 text-center">
+          <img src="{% static 'images/about_bg.png' %}" alt="Research Background" class="img-fluid rounded-3" style="max-height:145px; object-fit:contain;">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Our Goals, Key Objectives & Research Methodology -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-4">
+    <div class="card p-4 h-100">
+      <h5 class="fw-bold mb-3"><i class="bi bi-trophy-fill text-primary me-2"></i>Our Goals</h5>
+      <ul class="list-unstyled small text-secondary mb-0">
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Analyze the relationship between astrology and finance</li>
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Study investor behavior through astrological factors</li>
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Use data-driven models to test predictive patterns</li>
+        <li class="mb-0"><i class="bi bi-check-circle-fill text-primary me-2"></i>Provide research-based insights for better decisions</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card p-4 h-100">
+      <h5 class="fw-bold mb-3"><i class="bi bi-crosshair text-primary me-2"></i>Key Objectives</h5>
+      <ul class="list-unstyled small text-secondary mb-0">
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Study birth chart features and financial outcomes</li>
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Analyze risk tolerance and behavioral patterns</li>
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Evaluate market performance indicators</li>
+        <li class="mb-0"><i class="bi bi-check-circle-fill text-primary me-2"></i>Develop and benchmark predictive ML models</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card p-4 h-100">
+      <h5 class="fw-bold mb-3"><i class="bi bi-gear-fill text-primary me-2"></i>Research Methodology</h5>
+      <div class="row g-2 text-center mt-1">
+        <div class="col-3"><div class="p-2 rounded bg-primary-subtle text-primary"><i class="bi bi-database fs-5"></i></div><div class="fw-semibold mt-1" style="font-size:.72rem;">Data Collection</div></div>
+        <div class="col-3"><div class="p-2 rounded bg-info-subtle text-info"><i class="bi bi-bar-chart fs-5"></i></div><div class="fw-semibold mt-1" style="font-size:.72rem;">Analysis</div></div>
+        <div class="col-3"><div class="p-2 rounded bg-warning-subtle text-warning"><i class="bi bi-cpu fs-5"></i></div><div class="fw-semibold mt-1" style="font-size:.72rem;">Machine Learning</div></div>
+        <div class="col-3"><div class="p-2 rounded bg-success-subtle text-success"><i class="bi bi-file-earmark-text fs-5"></i></div><div class="fw-semibold mt-1" style="font-size:.72rem;">Results &amp; Reports</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. 4-Column Feature Breakdown -->
+<div class="row g-3 mb-4">
+  <div class="col-md-6 col-lg-3">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold mb-2"><i class="bi bi-stars text-primary me-1"></i>Astrology Features</h6>
+      <ul class="list-unstyled small text-secondary mb-0">
+        <li><i class="bi bi-check-circle-fill text-primary me-1"></i>Birth Chart Analysis</li>
+        <li><i class="bi bi-check-circle-fill text-primary me-1"></i>Planetary Positions</li>
+        <li><i class="bi bi-check-circle-fill text-primary me-1"></i>Dasha Periods</li>
+        <li><i class="bi bi-check-circle-fill text-primary me-1"></i>Astrological Indicators</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold mb-2"><i class="bi bi-person-hearts text-primary me-1"></i>Behavioral Finance</h6>
+      <ul class="list-unstyled small text-secondary mb-0">
+        <li><i class="bi bi-check-circle-fill text-primary me-1"></i>Risk Tolerance</li>
+        <li><i class="bi bi-check-circle-fill text-primary me-1"></i>Behavioral Biases</li>
+        <li><i class="bi bi-check-circle-fill text-primary me-1"></i>Financial Psychology</li>
+        <li><i class="bi bi-check-circle-fill text-primary me-1"></i>Investor Patterns</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold mb-2"><i class="bi bi-hdd-stack text-primary me-1"></i>Data Sources</h6>
+      <ul class="list-unstyled small text-secondary mb-0">
+        <li><i class="bi bi-check-circle-fill text-primary me-1"></i>NSE &amp; BSE Data</li>
+        <li><i class="bi bi-check-circle-fill text-primary me-1"></i>Historical Market Data</li>
+        <li><i class="bi bi-check-circle-fill text-primary me-1"></i>Survey Responses</li>
+        <li><i class="bi bi-check-circle-fill text-primary me-1"></i>Astrological Data</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold mb-2"><i class="bi bi-award-fill text-warning me-1"></i>Expected Outcomes</h6>
+      <ul class="list-unstyled small text-secondary mb-0">
+        <li><i class="bi bi-check-circle-fill text-primary me-1"></i>Better Understanding</li>
+        <li><i class="bi bi-check-circle-fill text-primary me-1"></i>Data-Driven Insights</li>
+        <li><i class="bi bi-check-circle-fill text-primary me-1"></i>Research Publications</li>
+        <li><i class="bi bi-check-circle-fill text-primary me-1"></i>Future Applications</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 5. Why This Project Matters Banner -->
+<div class="card p-4 border-primary-subtle bg-primary-subtle">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <h5 class="fw-bold mb-1"><i class="bi bi-star-fill text-primary me-2"></i>Why This Project Matters?</h5>
+      <p class="small text-secondary mb-0">This research helps investors understand both behavioral biases and astrological beliefs objectively using data science and statistical testing.</p>
+    </div>
+    <a href="{% url 'faq' %}" class="btn btn-primary rounded-pill px-4">Explore Research &rarr;</a>
+  </div>
 </div>
 {% endblock %}

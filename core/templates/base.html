@@ -253,10 +253,10 @@
       <div class="collapse navbar-collapse" id="pubNav">
         <div class="navbar-nav mx-auto gap-2 align-items-lg-center">
           <a class="nav-link fw-semibold px-3 rounded-pill {% if request.path == '/' %}bg-primary text-white{% endif %}" href="{% url 'home' %}"><i class="bi bi-house-door me-1"></i>Home</a>
-          <a class="nav-link fw-semibold px-3" href="{% url 'about' %}"><i class="bi bi-info-circle me-1"></i>About Project</a>
-          <a class="nav-link fw-semibold px-3" href="{% url 'faq' %}"><i class="bi bi-question-circle me-1"></i>Research / FAQ</a>
-          <a class="nav-link fw-semibold px-3" href="{% url 'privacy' %}"><i class="bi bi-shield-check me-1"></i>Privacy Policy</a>
-          <a class="nav-link fw-semibold px-3" href="{% url 'contact' %}"><i class="bi bi-envelope me-1"></i>Contact</a>
+          <a class="nav-link fw-semibold px-3 rounded-pill {% if request.path == '/about/' %}bg-primary text-white{% endif %}" href="{% url 'about' %}"><i class="bi bi-info-circle me-1"></i>About Project</a>
+          <a class="nav-link fw-semibold px-3 rounded-pill {% if request.path == '/faq/' %}bg-primary text-white{% endif %}" href="{% url 'faq' %}"><i class="bi bi-question-circle me-1"></i>Research / FAQ</a>
+          <a class="nav-link fw-semibold px-3 rounded-pill {% if request.path == '/privacy/' %}bg-primary text-white{% endif %}" href="{% url 'privacy' %}"><i class="bi bi-shield-check me-1"></i>Privacy Policy</a>
+          <a class="nav-link fw-semibold px-3 rounded-pill {% if request.path == '/contact/' %}bg-primary text-white{% endif %}" href="{% url 'contact' %}"><i class="bi bi-envelope me-1"></i>Contact</a>
         </div>
         <div class="d-flex gap-2">
           <a class="btn btn-outline-primary btn-sm rounded-pill px-3" href="{% url 'login' %}"><i class="bi bi-person me-1"></i>Login</a>
