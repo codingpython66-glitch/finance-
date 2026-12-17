@@ -17,7 +17,11 @@
       --pos-green: #10b981;
       --neg-red: #ef4444;
     }
-    body { background-color: #f4f7fb; color: #0f172a; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: radial-gradient(circle at top left, #dbeafe 0%, #f0f6ff 45%, #e0ecff 100%) fixed;
+      color: #0f172a;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
     body.dark-mode { background-color: #0b1120; color: #f8fafc; }
     body.dark-mode .card, body.dark-mode .kpi-card, body.dark-mode .topbar, body.dark-mode .app-footer { background-color: #111827; color: #f8fafc; border-color: #1e293b; }
     body.dark-mode .kpi-value { color: #f8fafc; }
@@ -33,10 +37,10 @@
     .sidebar .nav-link:hover, .sidebar .nav-link.active { background: var(--royal-blue); color: #fff; }
     .main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .topbar { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: .65rem 1.25rem; }
-    .kpi-card { border: 1px solid #e2e8f0; border-radius: .75rem; background: #fff; padding: 1rem 1.25rem; box-shadow: 0 2px 6px rgba(15,23,42,.04); }
+    .kpi-card { border: 1px solid #dbeafe; border-radius: .75rem; background: rgba(255, 255, 255, 0.94); padding: 1rem 1.25rem; box-shadow: 0 2px 8px rgba(15,23,42,.05); }
     .kpi-label { font-size: .75rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
     .kpi-value { font-size: 1.5rem; font-weight: 700; color: #0f172a; }
-    .card { border: 1px solid #e2e8f0; border-radius: .75rem; box-shadow: 0 2px 6px rgba(15,23,42,.04); }
+    .card { border: 1px solid #dbeafe; border-radius: .75rem; background: rgba(255, 255, 255, 0.94); box-shadow: 0 2px 8px rgba(15,23,42,.05); }
     .btn-primary { background-color: var(--royal-blue); border-color: var(--royal-blue); }
     .btn-primary:hover { background-color: #1e40af; border-color: #1e40af; }
     .app-footer { background: #ffffff; border-top: 1px solid #e2e8f0; font-size: .82rem; color: #64748b; }
@@ -125,8 +129,8 @@
       </main>
 
       <footer class="app-footer px-4 py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <span><strong>Academic Research Platform:</strong> Interlinking Astrology and Finance (Not an investment advisory or trading system).</span>
-        <span>Demo Data &middot; 19-Table Compatible</span>
+        <span><strong>Interlinking Astrology and Finance:</strong> Ancient Wisdom &bull; Modern Analytics &bull; Smarter Decisions</span>
+        <span>Academic Research &middot; 19-Table Compatible</span>
       </footer>
     </div>
   </div>
@@ -156,7 +160,7 @@
   </main>
   <footer class="app-footer py-3">
     <div class="container d-flex flex-wrap justify-content-between gap-2">
-      <span>&copy; 2026–2027 AstroFinance Research Project &middot; Academic Research Only (Not Financial Advice).</span>
+      <span><strong>Interlinking Astrology and Finance</strong> &middot; Ancient Wisdom &bull; Modern Analytics &bull; Smarter Decisions</span>
       <span><a href="{% url 'privacy' %}" class="text-decoration-none me-3">Privacy</a><a href="{% url 'contact' %}" class="text-decoration-none">Contact</a></span>
     </div>
   </footer>
